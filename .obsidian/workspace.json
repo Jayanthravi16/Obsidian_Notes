@@ -1,0 +1,280 @@
+{
+  "main": {
+    "id": "db28464cdf9e97b2",
+    "type": "split",
+    "children": [
+      {
+        "id": "d013e0699f32639e",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "6b08767169181d6f",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "System Design/LLD_Mastery_Guide.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "LLD_Mastery_Guide"
+            }
+          },
+          {
+            "id": "d865b0e5c871e4ec",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "DSA/DSA_Java_Mastery_Guide.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "DSA_Java_Mastery_Guide"
+            }
+          },
+          {
+            "id": "9f12c04c49970f65",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "OS/OS_Mastery_Guide.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "OS_Mastery_Guide"
+            }
+          }
+        ],
+        "currentTab": 1
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "9229a91fa84a3bf0",
+    "type": "split",
+    "children": [
+      {
+        "id": "59fdc7e85df260b3",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "a8fe8b40cbcd88ac",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "5bfaec4d2493c5a8",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "3c6d221f2630f5bf",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 238.87814331054688,
+    "collapsed": true
+  },
+  "right": {
+    "id": "e8675a332b222eee",
+    "type": "split",
+    "children": [
+      {
+        "id": "14ca6e1e647c66e7",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "61659f219f7d25c2",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "DBMS/MongoDB-Complete-Guide.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks"
+            }
+          },
+          {
+            "id": "b306c01f25755e92",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links"
+            }
+          },
+          {
+            "id": "74fe86c80ca78b92",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "91e02ad237d73fe3",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "b4e8d6f634fecb99",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline"
+            }
+          },
+          {
+            "id": "72a9eeee0a9fa047",
+            "type": "leaf",
+            "state": {
+              "type": "graph",
+              "state": {},
+              "icon": "lucide-git-fork",
+              "title": "Graph view"
+            }
+          },
+          {
+            "id": "8089fe02161e42c6",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "DSA/DSA_Java_Mastery_Guide.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "DSA_Java_Mastery_Guide"
+            }
+          }
+        ],
+        "currentTab": 5
+      }
+    ],
+    "direction": "horizontal",
+    "width": 200
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "graph:Open graph view": false,
+      "switcher:Open quick switcher": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false
+    }
+  },
+  "active": "d865b0e5c871e4ec",
+  "lastOpenFiles": [
+    "OS/OS_Mastery_Guide.md",
+    "file:/mnt/new_volume/PROJECTS(mine)/SnapClass/docs/FACE_AND_VOICE_PIPELINES.md",
+    "DSA/DSA_Java_Mastery_Guide.md",
+    "file:/mnt/new_volume/PROJECTS(mine)/SnapClass/docs/BENCHMARKS.md",
+    "file:/mnt/new_volume/PROJECTS(mine)/SnapClass/docs/DOCKER.md",
+    "file:/mnt/new_volume/PROJECTS(mine)/SnapClass/docs/METRICS_GUIDE.md",
+    "DevOps and Deployment/Docker.md",
+    "GIT_BRANCHING_GUIDE.md",
+    "file:/home/joyboy/Downloads/github_profile_readme.md",
+    "System Design/LLD_Mastery_Guide.md",
+    "System Design/HLD Master Guide.md",
+    "Vertical Scaling.md",
+    "OS",
+    "PACELC Theorem.md",
+    "Web Dev/Back End/Redux-Mastery-Guide 2.md",
+    "Web Dev/Back End/Redux-Mastery-Guide.md",
+    "Web Dev/Back End/React-FAANG-Mastery-Guide final.md",
+    "Web Dev/Back End/React Mastery - Chapter 1 - Core Engine and Fundamentals.md",
+    "DevOps and Deployment/devops-exam-notes.md",
+    "Chapter 3 - Linked Lists, Stacks & Queues.md",
+    "Web Dev/Back End/RESTful API's complete guide.md",
+    "AIML/ML_DL_AI_Complete_Guide.md",
+    "Fast and Slow Pointers.md",
+    "DSA",
+    "System Design",
+    "Web Dev/Back End/Intro.md",
+    "Web Dev/Back End/React-FAANG-Mastery-Guide.md",
+    "Web Dev/Back End/MERN - Authentication and Authorization.md",
+    "Web Dev/Back End/MERN - Cookies, Sessions and Flash.md",
+    "Stock Market",
+    "OOP's",
+    "JAVA",
+    "AIML",
+    "DBMS"
+  ]
+}
