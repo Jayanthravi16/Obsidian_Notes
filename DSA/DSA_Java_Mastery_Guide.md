@@ -3,7 +3,7 @@ title: "DSA Mastery in Java — FAANG Interview Guide"
 aliases: [DSA Dashboard, DSA Index]
 tags: [dsa, java, interview-prep, faang, algorithms, index]
 created: 2026-11-18
-status: in-progress
+status: complete
 level: beginner-to-advanced
 language: java
 jdk: "17+"
@@ -105,6 +105,12 @@ pie showData
 | O(2ⁿ) | Exponential | Subsets, [[#11.4 Bitmask DP - Subsets as Integers\|Bitmask DP]] | 20–25 |
 | O(n!) | Factorial | Permutations | 10–11 |
 
+![Asymptotic Time Complexity Growth Hierarchy (Increasing Order)](assets/big_o_time_complexity_chart.png)
+
+> [!info] Strictly Increasing Growth Hierarchy ($\text{Fastest} \to \text{Slowest}$)
+> $$O(1) < O(\log n) < O(n) < O(n \log n) < O(n^2) < O(n^3) < O(2^n) < O(n!)$$
+> Observe on the log-log panel how fast the **$10^8$ ops (~1 sec Java TLE wall)** is crossed: factorial ($n \approx 11$), exponential ($n \approx 26$), cubic ($n \approx 464$), and quadratic ($n = 10^4$), whereas $O(n \log n)$ and below handle millions cleanly.
+
 ## 0.2 The Constraint Algorithm Decoder
 
 > [!tip] Pattern Match (the single most useful table in this guide)
@@ -204,14 +210,48 @@ flowchart LR
 > long big = (long) a * b;           // cast BEFORE multiply
 > ```
 
-> [!bug] Classic Java Traps
-> 1. **`Integer` equality:** `Integer a = 1000, b = 1000; a == b` → `false` (cache only covers -128..127). Use `.equals()`.
-> 2. **Comparator subtraction overflow:** `(a, b) -> a - b` breaks for large/negative values. Use `Integer.compare(a, b)`.
-> 3. **`Arrays.asList(int[])`** gives `List<int[]>` of size 1, not `List<Integer>`.
-> 4. **Don't use `Stack<T>` or `LinkedList` as a queue by default.** `Stack` is synchronized legacy; prefer `ArrayDeque` (faster, no per-node allocation).
-> 5. **`ArrayDeque` rejects `null`.** `LinkedList` allows it.
-> 6. **Modifying a collection while iterating** → `ConcurrentModificationException`.
-> 7. **`String +=` in a loop** is O(n²). Use `StringBuilder`.
+> [!bug] Classic Java Traps — Expanded Reference Matrix & JVM Root Causes
+> Keep the original 7 pitfalls (#1–#7) plus the high-frequency FAANG JVM/collections traps (#8–#14) in one table:
+>
+> | # | Trap / Buggy Pattern | What Actually Happens Under the Hood (Root Cause) | Interview Consequence | Safe Production Fix |
+> |---|---|---|---|---|
+> | **1** | `Integer a = 1000, b = 1000; a == b` | JLS caches autoboxed `Integer` instances ONLY for **-128..127** (`IntegerCache`); `1000` allocates two distinct heap objects, and `==` compares **heap addresses** | Works on small tests (`[1, 2]`), silently returns **`false`** on values $\ge 128$ (`TLE`/`WA` in Two-Sum/Maps) | Use **`Objects.equals(a, b)`**, `a.equals(b)`, or unbox with `.intValue()` |
+> | **2** | `(a, b) -> a - b` in Comparator | Signed 32-bit two's-complement wraparound: `(-2_000_000_000) - 2_000_000_000 = +294_967_296 > 0`! Breaks antisymmetry & transitivity | Wrong sort order, corrupted heap, or **`IllegalArgumentException: Comparison method violates its general contract`** in TimSort | Use **`Integer.compare(a, b)`** or `Comparator.comparingInt(...)` |
+> | **3** | `Arrays.asList(new int[]{1,2})` | Java generics cannot hold primitive `int`; compiler treats the entire `int[]` as a single `T` argument → **`List<int[]>` of size 1** (also fixed-size backed by array!) | Type compile error or iterating length 1; calling `.add()` throws **`UnsupportedOperationException`** | Use `Arrays.stream(a).boxed().toList()` (Java 16+) or loop into `new ArrayList<>()` |
+> | **4** | `new Stack<>()` or `LinkedList` queue | `Stack` extends JDK 1.0 `Vector`: every `push/pop/peek` acquires a **`synchronized` monitor lock** & leaks `.get(i)`. `LinkedList` allocates a ~24B `Node` object per item | Lock overhead + random heap pointer chasing destroys CPU L1/L2 cache locality | Use **`Deque<T> dq = new ArrayDeque<>()`** (unsynchronized circular array) |
+> | **5** | `ArrayDeque` `null` or unboxing `poll()` | `ArrayDeque` uses `null` internally to signal an empty slot; `int x = q.poll()` triggers silent auto-unboxing `(Integer) null -> .intValue()` | **`NullPointerException`** on `offer(null)` OR unboxing `poll()`/`peek()` on empty queue/map | Never insert `null` into `ArrayDeque`; check `peek() != null` before unboxing |
+> | **6** | `list.remove(x)` inside `for-each` | Mutating outside the active iterator desynchronizes `modCount != expectedModCount` inside `Itr.next()` | Immediate fail-fast **`ConcurrentModificationException`** | Use `Iterator.remove()`, **`list.removeIf(...)`**, or collect removals separately |
+> | **7** | `s += ch` (`String` `+` loop) | `String` is immutable (`final byte[]`); iteration `i` copies `i` existing bytes → $\sum_{i=1}^N i = \Theta(N^2)$ copies + $N$ GC objects | $N = 10^5$ does ~$5 \times 10^9$ byte copies (**TLE** + heavy GC pause) | Use **`StringBuilder sb = new StringBuilder(n)`** ($O(N)$ amortized) |
+> | **8** | Mutable keys or missing `equals/hashCode` | `HashMap` computes bucket index from `hashCode()` at `put()` time; mutating a key field changes its hash while leaving it stranded in the old bucket; missing `hashCode()` falls back to memory address equality | `map.containsKey(key)` returns **`false`** even though the key is inside the map! | Make map keys **immutable** (e.g., Java `record`) and always pair `equals` + `hashCode` |
+> | **9** | `res.add(path)` / `Arrays.fill(dp2d, row)` | Stores references pointing to the **exact same mutable heap list/array** rather than copies | Final result holds `[[], [], ...]` after backtracking unchooses; changing `dp[0][c]` mutates every row `dp[r][c]`! | Snapshot with **`new ArrayList<>(path)`**; fill 2D rows with a `for` loop |
+> | **10** | `(lo + hi) / 2`, negative `%`, `a * b` | Signed `int` overflow above $2^{31}-1$ (`2_147_483_647`); Java `%` preserves dividend **negative sign** (`-3 % 2 == -1`); multiplying before casting overflows inside `int` first | Negative `mid` crash (`ArrayIndexOutOfBoundsException`), invalid hash/DP bucket index `-1` | Write **`lo + (hi - lo) / 2`** (or `(lo + hi) >>> 1`), **`((x % M) + M) % M`**, `(long) a * b` |
+> | **11** | Iterating `PriorityQueue` / `pq.remove(obj)` | `PriorityQueue` only guarantees heap-property (`parent <= children`), **not** sorted array order; `remove(obj)` scans linearly | Iterating produces unsorted order; calling `pq.remove(val)` in a loop degrades $O(N \log N) \to \Theta(N^2)$ **TLE** | Always drain via `while (!pq.isEmpty()) pq.poll()`; use **lazy deletion** (`Map`) or `TreeSet` |
+> | **12** | `List<Integer>.remove(i)` ambiguity | Overloaded `remove(int index)` beats `remove(Object o)` when given primitive `int` | Deletes the element AT index `i` (or throws `IndexOutOfBoundsException`) instead of value `i` | Call **`list.remove(Integer.valueOf(i))`** to remove by value |
+> | **13** | Recursive DFS depth $\sim 10^5$ | HotSpot JVM defaults thread call stack to ~512 KB–1 MB (~10k–20k frames max) | Sudden **`StackOverflowError`** on skewed trees or path chains | Convert deep DFS to iterative **`ArrayDeque`** (`O(H)` on heap, bounded only by RAM) |
+> | **14** | Naive `double` compare (`==`, `a - b`) | IEEE-754 binary floating-point rounding (`0.1 + 0.2 = 0.30000000000000004`), `+0.0` vs `-0.0`, `NaN` comparisons return `false` | Broken Binary Search loop, wrong collinearity checks, TimSort `NaN` contract violations | Compare with **`Double.compare(a, b)`**, tolerance `Math.abs(a - b) < 1e-9`, or cross-product `long` math |
+>
+> **Deep-Dive: Code Proofs Showing *Why* the Top JVM Traps Break**
+> ```java
+> // Trap #1 & #2: Boxing cache + Overflow in comparators
+> Integer x = 127, y = 127;   // x == y is TRUE  (both point to cached IntegerCache.cache[127 + 128])
+> Integer p = 128, q = 128;   // p == q is FALSE (2 distinct heap objects! Always use p.equals(q))
+> int a = -2_000_000_000, b = 1_000_000_000;
+> // BAD:  a - b == +1_294_967_296 (> 0!) -> falsely claims a > b!
+> // GOOD: Integer.compare(a, b) == -1   -> overflow-proof three-way branch.
+>
+> // Trap #9: Aliasing bugs in 2D arrays & backtracking
+> int[][] bad = new int[3][4];
+> Arrays.fill(bad, new int[4]);          // WRONG! bad[0] == bad[1] == bad[2] (same object!)
+> for (int[] row : bad) Arrays.fill(row, -1); // CORRECT! Each row keeps its distinct heap array.
+>
+> // Trap #10: Negative modulo wraparound in Rolling Hash / Prefix Remainder LC 974
+> int modBucket = ((-3 % 5) + 5) % 5;    // -> 2 (plain -3 % 5 gives -3 -> array crash!)
+>
+> // Trap #12: List<Integer> overload trap
+> List<Integer> nums = new ArrayList<>(List.of(10, 20, 30));
+> nums.remove(1);                        // removes INDEX 1 (value 20), NOT value 1!
+> nums.remove(Integer.valueOf(10));      // removes VALUE 10 safely.
+> ```
 
 ---
 
@@ -323,9 +363,78 @@ public class ArrayBasics {
 | Insert / delete at middle | O(n) (shifting) |
 | Append to `ArrayList` | amortised O(1), worst O(n) on resize |
 
+> [!info] Evolutionary Leap: Static Array → Dynamic Array (`ArrayList`) & Amortized $O(1)$ Proof
+> **The Bottleneck of Static Arrays (`int[]`):** You must commit to a fixed capacity upfront. Too small causes buffer overflow; too large wastes contiguous RAM.
+>
+> **How `ArrayList<E>` Solves It (`newCap = oldCap + (oldCap >> 1)` = 1.5× Growth in HotSpot JDK):**
+> - **Why not grow by `+1` or `+C` (fixed chunk)?** Appending $N$ elements while resizing every $C$ steps copies $C + 2C + 3C + \dots + N \approx \frac{N^2}{2C} = \Theta(N^2)$ total elements → $\Theta(N)$ amortized per `add()`!
+> - **Why multiply by $1.5\times$ (geometric growth)?** Resizing occurs at sizes $c, 1.5c, 1.5^2 c, \dots, N$. Total elements copied across *all* resizes sum to a geometric series: $\sum_{k=0}^{\log_{1.5} N} 1.5^k = \frac{1.5N - 1}{1.5 - 1} \le 3N$. Dividing $3N$ copy operations across $N$ insertions costs at most **3 copies per element → $O(1)$ amortized**.
+> - **Why $1.5\times$ instead of $2\times$ in Java?** $1.5\times$ wastes at most $33\%$ unused tail memory vs. $50\%$, and frees previous chunks that can eventually coalesce to hold the next allocation block. Note also JVM cost: `int[]` takes 4 bytes/element densely packed in L1/L2 cache, whereas `ArrayList<Integer>` stores an array of 4-byte references pointing to heap-allocated `Integer` objects (16 bytes each = ~20 bytes total + pointer chasing).
+
 ---
 
 ## 1.1 Prefix Sum Pattern
+
+### 0. The Evolutionary Journey: From $O(N^2)$ Brute Force to $O(N)$ Array Patterns
+Before reaching `[[#1.1 Prefix Sum Pattern|Prefix Sum]]`, `[[#1.2 Sliding Window Pattern|Sliding Window]]`, or `[[#1.3 Two Pointers Pattern|Two Pointers]]`, every subarray or pair problem starts with a naive nested loop inspecting all $\binom{N}{2}$ ranges or pairs.
+
+```mermaid
+flowchart LR
+    BF["Brute Force Nested Loops O(N^2)"] -->|"Bottleneck: Recomputes overlapping sums"| PS["Prefix Sum + HashMap O(N) - Exact Sum / Negatives Allowed"]
+    BF -->|"Bottleneck: Fixed window / monotone window sum"| SW["Sliding Window O(N) - Positive/Monotone Constraint Only"]
+    BF -->|"Bottleneck: Unordered pair scan"| TP["Two Pointers O(N) - Sorted Pairs / Partitioning"]
+    PS -->|"Bottleneck: Mutable elements break static prefix O(N) rebuild"| BIT["Fenwick / Segment Tree O(log N) Update + Query"]
+```
+
+> [!info] Evolutionary Leap & Bottleneck Analysis
+> 1. **Nested Loops ($O(N^2)$ / $O(N \cdot Q)$):** Summing `nums[l..r]` inside every query rescans overlapping elements repeatedly.
+> 2. **[[#1.1 Prefix Sum Pattern|Prefix Sum]] ($O(N)$ build, $O(1)$ query):** Precomputes cumulative sums so `sum(l..r) = pref[r+1] - pref[l]`. Combined with a `HashMap`, it counts subarrays with sum $K$ even when elements are **negative** (where Sliding Window breaks!).
+> 3. **Static Prefix Sum Bottleneck:** If elements mutate dynamically between queries, rebuilding `pref[]` costs $O(N)$ per write—motivating `[[#5.4 Segment Trees and Fenwick Trees|Fenwick & Segment Trees]]` ($O(\log N)$ write & query).
+
+### 0.1 Side-by-Side Comparison Matrix: Array Pattern Selection (Prefix Sum vs. Sliding Window vs. Two Pointers)
+| Dimension | Nested Brute Force | [[#1.1 Prefix Sum Pattern\|Prefix Sum (+ HashMap)]] | [[#1.2 Sliding Window Pattern\|Sliding Window]] | [[#1.3 Two Pointers Pattern\|Two Pointers]] |
+|---|---|---|---|---|
+| **Time / Query** | $O(N^2)$ / $O(N)$ per query | $O(N)$ build, $O(1)$ per query | $O(N)$ single pass (each idx $\le 2\times$) | $O(N)$ after optional $O(N \log N)$ sort |
+| **Extra Space** | $O(1)$ | $O(N)$ (`pref[]` / `HashMap`) | $O(1)$ to $O(K)$ (freq array/map) | $O(1)$ |
+| **Handles Negative Numbers?** | Yes | **Yes** (`prefixSum - k` still unique) | **No** for sum constraints (non-monotonic!) | Only for fixed target on sorted data |
+| **Static vs. Dynamic Array** | Static / Dynamic | **Static** (no mid-stream mutations) | Static stream / single scan | Static / In-place mutation |
+| **Core Winning Signal** | $N \le 2000$ fallback | Subarray sum = $K$ with negatives, 2D matrix sum, immutable range queries | Contiguous subarray/substring, positive/count monotone constraint | Pair sum on sorted array, palindrome, in-place dedup/partition, trapped water |
+
+### 0.2 Code Evolution: $O(N^2)$ Brute Force → Prefix Sum + Map (vs. Where Sliding Window Breaks)
+```java
+// Stage 1: Brute Force — O(N^2) time, O(1) space
+// Bottleneck: Recomputes overlapping slices nums[i..j] from scratch on every start index.
+int countBrute(int[] nums, int k) {
+    int count = 0;
+    for (int i = 0; i < nums.length; i++) {
+        int sum = 0;
+        for (int j = i; j < nums.length; j++) {
+            sum += nums[j];
+            if (sum == k) count++;
+        }
+    }
+    return count;
+}
+
+// Stage 2: Sliding Window — O(N) ONLY when all nums[i] >= 0!
+// WHY IT FAILS WITH NEGATIVES: Suppose nums = [2, -1, 2], k = 3.
+// Window [2, -1] has sum 1 < 3; adding 2 gives 3 (valid). Even worse: for [3, 4, -7, 3, 1], k = 3,
+// once sum > k shrinking left assumes sum drops — FALSE if nums[left] is negative (-7 increases sum!).
+
+// Stage 3: Prefix Sum + HashMap — O(N) time, O(N) space (Negatives Allowed!)
+// Insight: sum(l..r) == k  <=>  pref[r] - pref[l-1] == k  <=>  count prior pref == pref[r] - k.
+int countPrefixMap(int[] nums, int k) {
+    Map<Integer, Integer> freq = new HashMap<>();
+    freq.put(0, 1);                             // empty prefix sum = 0 before index 0
+    int pref = 0, count = 0;
+    for (int x : nums) {
+        pref += x;
+        count += freq.getOrDefault(pref - k, 0); // O(1) lookup replaces inner loop
+        freq.put(pref, freq.getOrDefault(pref, 0) + 1);
+    }
+    return count;
+}
+```
 
 ### 1. Core Concept and Real-World Analogy
 A [[#1.1 Prefix Sum Pattern|Prefix Sum]] array stores the **running total** up to each index.
@@ -484,6 +593,11 @@ flowchart LR
 ---
 
 ## 1.2 Sliding Window Pattern
+
+### 0. The Evolutionary Journey: Why Sliding Window Exists & Where It Breaks
+- **Predecessor Bottleneck:** Checking every contiguous subarray `nums[i..j]` recomputes overlapping window totals ($O(N \cdot K)$ for fixed window, $O(N^2)$ for variable window).
+- **The Evolutionary Insight:** Moving `[left, right]` one step right only adds `nums[right]` and removes `nums[left]`. When shrinking `left` **monotonically improves or restores validity** (e.g., all elements $\ge 0$ so shrinking strictly reduces window sum, or character frequency violations only decrease as `left` advances), neither `left` nor `right` ever moves backward → strictly $O(2N) = O(N)$ time and $O(1)$ / $O(\Sigma)$ space.
+- **Hard Boundary (When It Breaks!):** If negative numbers appear in a `"subarray sum <= K"` or `"subarray sum == K"` problem, shrinking `left` might **increase** the sum! That destroys monotonicity and forces you back to **[[#1.1 Prefix Sum Pattern|Prefix Sum + HashMap]]** (exact match) or **Prefix Sum + Monotonic Deque** (shortest subarray with sum $\ge K$ and negatives, LC 862).
 
 ### 1. Core Concept and Real-World Analogy
 A [[#1.2 Sliding Window Pattern|Sliding Window]] maintains a **contiguous range `[left, right]`** and updates its aggregate incrementally as the window moves, so each element is added once and removed once → O(n).
@@ -687,6 +801,13 @@ public int[] maxSlidingWindow(int[] nums, int k) {
 
 ## 1.3 Two Pointers Pattern
 
+### 0. The Evolutionary Journey: Pruning $O(N^2)$ Search Spaces to $O(N)$
+- **Predecessor Bottleneck (`Brute Force` vs. `HashSet` vs. `Binary Search`):**
+  - Unsorted brute force checks all $\binom{N}{2}$ pairs in $O(N^2)$ time.
+  - `HashSet<Integer>` solves unsorted Two-Sum in $O(N)$ time, **but costs $O(N)$ heap memory** (`HashMap$Node` ~32B each + boxing).
+  - Binary Search on sorted arrays checks `target - nums[i]` in $O(N \log N)$ time, still touching $\log N$ random cache lines per element.
+- **The Evolutionary Leap (Opposite-Ends Two Pointers):** When the array is sorted (or symmetric around a pivot/water level), comparing `nums[l] + nums[r]` against `target` eliminates an *entire row or column* of the candidate matrix in $O(1)$, yielding $O(N)$ sequential cache-friendly scan with **$O(1)$ extra space** — and generalizing directly to 3Sum ($O(N^2)$ time, $O(1)$ aux space).
+
 ### 1. Core Concept and Real-World Analogy
 Use **two indices** to scan so that each step *discards a whole class of candidates*, turning O(n²) into O(n).
 
@@ -880,6 +1001,27 @@ flowchart LR
 
 ## 1.4 Bonus - Kadane's Algorithm
 
+### 0. The Evolutionary Journey: From $O(N^3)$ Triple Loops to $O(N)$ State Compression
+| Stage | Approach | Time | Space | Bottleneck / Breakthrough |
+|---|---|---|---|---|
+| **1. Brute Force Subarrays** | Try all `(i, j)` pairs, loop `k` from `i..j` to sum | $O(N^3)$ | $O(1)$ | Re-sums identical subarrays repeatedly; fails at $N \ge 500$ |
+| **2. Prefix Sum / Carry Forward** | Keep `curSum += nums[j]` in inner loop | $O(N^2)$ | $O(1)$ | Eliminates `k` loop, **but still restarts `i` from 0..N-1** ($10^5$ → $10^{10}$ ops TLE) |
+| **3. Divide & Conquer** | Split mid, take max(left, right, cross-mid) | $O(N \log N)$ | $O(\log N)$ | Better asymptotically, yet still pays $\log N$ recursion overhead |
+| **4. Kadane's 1D DP** | At each `i`: extend `cur + nums[i]` OR reset `nums[i]` | **$O(N)$** | **$O(1)$** | Optimal subarray ending at `i` depends ONLY on `i-1`: any negative prefix hurts all suffixes |
+
+```java
+// Stage 2 (O(N^2)): Still tests every subarray start i -> TLE at N = 10^5
+int maxSubArrayQuadratic(int[] nums) {
+    int best = Integer.MIN_VALUE;
+    for (int i = 0; i < nums.length; i++) {
+        int sum = 0;
+        for (int j = i; j < nums.length; j++) { sum += nums[j]; best = Math.max(best, sum); }
+    }
+    return best;
+}
+// Stage 4 (Kadane O(N), O(1)): Drop cur whenever cur < 0 because cur + nums[i] < nums[i]!
+```
+
 ### 1. Concept and Analogy
 [[#1.4 Bonus - Kadane's Algorithm|Kadane's Algorithm]] finds the **maximum-sum contiguous subarray** in O(n). At each index decide: *extend the previous subarray, or start fresh here?*
 
@@ -979,12 +1121,32 @@ flowchart TB
 > - "lexicographically smallest/largest" → greedy + monotonic stack, or custom `Comparator`
 
 ### 3. Java Implementation and Methods
-| Class | Mutable | Thread-safe | Use |
-|---|---|---|---|
-| `String` | No | Yes (immutable) | Keys, constants |
-| `StringBuilder` | Yes | No | **Default for algorithms** |
-| `StringBuffer` | Yes | Yes (synchronized, slow) | Legacy; avoid |
-| `StringTokenizer` | n/a | n/a | Fast legacy splitter, no regex |
+
+> [!info] Evolutionary Leap: Why `String +` in a Loop is $O(N^2)$ and How `StringBuilder` Fixes It
+> Because `java.lang.String` is immutable (JDK 9+ compact `private final byte[] value`), executing `s += ch` inside a loop of length $N$ allocates a brand-new `String` and copies $1 + 2 + 3 + \dots + N = \frac{N(N+1)}{2} = \Theta(N^2)$ bytes while creating $N$ short-lived garbage objects for GC! `StringBuilder` wraps a **mutable, geometrically resized `byte[]`** (doubling growth `newCap = (oldCap << 1) + 2`), reducing $N$ appends to **$O(N)$ amortized time**. For known output length (e.g., in-place reversals/partitions), preallocating `char[]` eliminates resizing completely.
+
+| Class | Mutable | Thread-safe | Loop Append (N chars) | Cache & Alloc Cost | Use |
+|---|---|---|---|---|---|
+| `String` | No | Yes (immutable) | $O(N^2)$ copies | Allocates $N$ objects | Keys, constants |
+| `StringBuilder` | Yes | No | **$O(N)$ amortized** | Single resizable `byte[]` | **Default for algorithms** |
+| `StringBuffer` | Yes | Yes (synchronized, slow) | $O(N)$ + monitor locks | Lock contention per call | Legacy; avoid |
+| `char[]` | Yes | No | $O(N)$ zero resize | Contiguous 2B chars, fixed cap | In-place two pointers / Trie keys |
+| `StringTokenizer` | n/a | n/a | Single scan $O(N)$ | Zero regex compilation | Fast legacy splitter, no regex |
+
+```java
+// Why String += in a loop takes O(N^2) vs StringBuilder O(N):
+// N = 100,000 appends -> '+' copies 1 + 2 + ... + 100,000 = ~5 * 10^9 chars (~10 GB garbage!).
+String slowBuild(int n) {
+    String s = "";
+    for (int i = 0; i < n; i++) s += 'a';          // allocates new String + byte[] EVERY iteration
+    return s;
+}
+String fastBuild(int n) {
+    StringBuilder sb = new StringBuilder(n);        // 1 contiguous byte[n], zero resizes
+    for (int i = 0; i < n; i++) sb.append('a');     // O(1) amortized write per char -> O(N) total
+    return sb.toString();
+}
+```
 
 > [!info] Java API
 > | Method | Cost |
@@ -1127,6 +1289,28 @@ public class StringPatterns {
 
 ## 2.2 Hashing - HashMap and HashSet Under the Hood
 
+### 0. The Evolutionary Journey: From $O(N)$ Linear Scan to $O(1)$ Hash Lookup
+```mermaid
+flowchart LR
+    LS["Linear Scan Array O(N)"] -->|"Bottleneck: Checks every item sequentially"| BS["Binary Search Sorted Array O(log N)"]
+    BS -->|"Bottleneck: Static array - insert/delete shifts O(N)"| BST["Balanced BST TreeMap O(log N) Dynamic + Ordered"]
+    BST -->|"Bottleneck: Tree rotations & log N pointer hops when ordering is NOT needed"| HM["HashMap / HashSet O(1) Avg via Direct Address Function"]
+```
+
+> [!info] Evolutionary Leap & Bottleneck Analysis
+> 1. **Unsorted Array (`O(N)`):** Scanning sequentially handles dynamic appends in $O(1)$, but every membership test touches up to $N$ elements.
+> 2. **Sorted Array + Binary Search (`O(log N)` query, `O(N)` insert):** Cuts search to logarithmic steps, **but inserting a new key forces shifting $O(N)$ contiguous elements**.
+> 3. **Balanced BST / `TreeMap` (`O(log N)` dynamic):** Eliminates contiguous shifts via tree pointers while keeping keys sorted—yet every lookup chases $\sim \log_2 N$ random heap pointers.
+> 4. **`HashMap` / `HashSet` (`O(1)` amortized exact match):** Surrenders key ordering so a **hash function maps a key directly to its bucket array index in $O(1)$**, bypassing binary comparisons entirely for exact-equality lookups.
+
+### 0.1 Side-by-Side Comparison Matrix: Dictionary & Lookup Structures
+| Data Structure | Search (Avg / Worst) | Insert / Delete | Ordered / Range Queries? | Extra Overhead & Cache Locality | Exact Winning Scenario |
+|---|---|---|---|---|---|
+| Unsorted Array / `ArrayList` | $O(N)$ / $O(N)$ | $O(1)$ end / $O(N)$ mid | No | Minimal; sequential L1 cache | Tiny collections ($N \le 32$) |
+| Sorted Array + Binary Search | $O(\log N)$ / $O(\log N)$ | $O(N)$ (shift) | **Yes** | Best cache locality for reads | Read-heavy static dictionary |
+| `TreeSet` / `TreeMap` (Red-Black) | $O(\log N)$ / $O(\log N)$ | $O(\log N)$ | **Yes** (`floor`/`ceiling`/`subMap`) | ~40B `Entry` node, pointer chasing | Range queries, dynamic predecessor/successor |
+| **`HashSet` / `HashMap` (JDK 8+)** | **$O(1)$** / $O(\log N)$* | **$O(1)$** amort. | **No** (arbitrary order) | Array + ~32B `Node`s + boxing (`Integer`) | Exact match (`containsKey`, frequency, Two-Sum) |
+
 ### 1. Core Concept and Analogy
 A hash table is a **library with a smart librarian**: instead of scanning every shelf, the librarian runs your book title through a formula (hash) that points to a shelf number (bucket). Two titles on the same shelf = **collision**.
 
@@ -1161,6 +1345,41 @@ flowchart LR
 2. Index = `(table.length − 1) & hash` (table length is always a **power of two**).
 3. Collisions chain in a **linked list**; when a chain reaches **8** nodes and table length ≥ **64**, it **treeifies** into a red-black tree (worst-case lookup O(log n)). Untreeifies at 6.
 4. **Load factor 0.75:** when `size > capacity × 0.75`, table **doubles** and entries are redistributed (each node stays or moves by `+oldCap`). Resizing is O(n) but amortised O(1).
+
+> [!info] Collision Resolution Deep Dive: Separate Chaining vs. Open Addressing
+> Why are there two completely different schools of Hash Table design?
+>
+> | Mechanism | How Collisions Resolve | Load Factor ($\alpha$) Limit | Strengths & Cache Behavior | Key Weaknesses |
+> |---|---|---|---|---|
+> | **Separate Chaining** (Java `HashMap`) | Each bucket stores a linked list (or RB-tree at $\ge 8$ in JDK 8+) | $\alpha \le 0.75$ (graceful above 1.0) | Simple `remove()`, handles arbitrary collisions, worst-case $O(\log N)$ in JDK 8+ | Extra `Node` object allocation (~32B) & pointer chasing hurts CPU cache |
+> | **Open Addressing — Linear Probing** `(h + i) % M` | Probes next slot sequentially until empty slot | Keep $\alpha \le 0.5\text{--}0.65$ | **Best CPU L1/L2 cache line locality** (flat array, zero node allocs) | **Primary Clustering:** occupied runs merge into long contiguous blocks; `delete()` requires **tombstone** (`DELETED`) markers |
+> | **Open Addressing — Quadratic Probing** `(h + c1*i + c2*i^2) % M` | Spreads probes quadratically across buckets | $\alpha \le 0.5$ | Breaks up primary clustering | **Secondary Clustering:** keys hashing to the *same* initial bucket follow the exact same probe sequence |
+> | **Open Addressing — Double Hashing** `(h1 + i*h2) % M` | Second hash chooses key-specific stride (`h2 != 0`) | $\alpha \le 0.7$ | Eliminates both primary & secondary clustering | Computes 2 hashes; loses sequential cache prefetching |
+>
+> **Why Java `HashMap` chose Separate Chaining + Treeification:** In JVM languages, storing generic `Object` keys/values already involves object references (`Node<K,V>` stores cached `final int hash`, avoiding recomputing `equals()`/`hashCode()` across long probe chains), deletion happens freely without tombstone accumulation, and JDK 8 treeification defeats hash-flooding DoS attacks by guaranteeing $O(\log N)$ worst-case lookup. Note Java's own `ThreadLocalMap` actually *does* use **Linear Probing (Open Addressing)** because it stores a small thread-local table needing minimal allocation footprint.
+
+```java
+// Code Comparison: Lookup Evolution (O(N) -> O(log N) -> O(1)) & Open Addressing Probe Mechanics
+// 1. Unsorted Array O(N):       for (int x : arr) if (x == target) return true;
+// 2. Sorted BinarySearch O(log N): Arrays.binarySearch(sorted, target) >= 0;   // shifts O(N) on insert!
+// 3. TreeSet O(log N) dynamic:  treeSet.contains(target);                      // ~40B node, keeps order
+// 4. HashSet O(1) avg unordered: hashSet.contains(target);                     // hash direct bucket jump
+
+// How Open Addressing (Linear Probing + Tombstones) differs from Java's Chained Node[] buckets:
+class LinearProbingSet {
+    private static final int EMPTY = Integer.MIN_VALUE, TOMBSTONE = Integer.MIN_VALUE + 1;
+    private final int[] table = new int[16];
+    LinearProbingSet() { Arrays.fill(table, EMPTY); }
+    boolean contains(int key) {
+        int i = (key & 0x7fffffff) % table.length;
+        while (table[i] != EMPTY) {                 // MUST NOT stop at TOMBSTONE (breaks probe chain!)
+            if (table[i] == key) return true;
+            i = (i + 1) % table.length;             // Linear probe: great CPU cache, risks primary clustering
+        }
+        return false;
+    }
+}
+```
 
 ```mermaid
 flowchart LR
@@ -1279,6 +1498,15 @@ public class HashingPatterns {
 
 ## 2.3 LRU Cache with LinkedHashMap (and from scratch)
 
+### 0. The Evolutionary Journey: Why One Structure Alone Fails $O(1)$ LRU
+| Approach | `get(key)` | `put(key, val)` + Evict LRU | Exact Bottleneck / Why It Breaks |
+|---|---|---|---|
+| **Array / `ArrayList` + Timestamp** | $O(N)$ | $O(N)$ scan for oldest | Finding either the key OR minimum timestamp requires scanning all $N$ entries |
+| **`HashMap` alone** | **$O(1)$** | $O(N)$ (scan map for oldest time) | O(1) lookup, **but loses insertion/access order** → cannot evict LRU in $O(1)$ |
+| **`Queue` / `Doubly LinkedList` alone** | $O(N)$ search | $O(1)$ once node found | Maintains recency order at ends, **but finding `key` to promote requires $O(N)$ traversal** |
+| **TreeSet ordered by `(lastUsed, key)` + HashMap** | $O(\log N)$ | $O(\log N)$ | Supports `remove` + re-insert by timestamp, **but pays redundant $O(\log N)$ tree rotations** |
+| **`HashMap<K, Node>` + Doubly Linked List** | **$O(1)$** | **$O(1)$** | Map gives instant reference to `Node`; `prev`/`next` pointers unlink & promote to `head` in $O(1)$! |
+
 ### 1. Concept and Analogy
 A desk with limited space: you keep the **most recently used** documents on top; when the desk is full, the **bottom** (least recently used) goes to the shredder.
 
@@ -1374,6 +1602,18 @@ class LRUCache {
 
 ## 2.4 Math - GCD, Sieve, Fast Power
 
+> [!info] Evolutionary Progression: Number-Theoretic Brute Force → Logarithmic / Sieve Jumps
+> | Problem | Naive Approach | Optimal Algorithm | Key Structural Leap |
+> |---|---|---|---|
+> | **GCD `(a, b)`** | Loop `d = min(a,b)` down to `1`: **$O(\min(a,b))$** | **Euclid's `gcd(b, a % b)`:** **$O(\log \min(a,b))$** | Remainder shrinks the larger operand by $\ge 50\%$ every $2$ steps (worst case: consecutive Fibonacci numbers) |
+> | **$a^n \bmod M$** | Multiply `base` $n$ times: **$O(n)$** (`TLE` for $n=10^9$) | **Binary Exponentiation:** **$O(\log n)$** | Decomposes `n` into powers of $2$: square `base` & halve `n` ($30$ ops for $n = 10^9$!) |
+> | **Primes $< N$** | Trial divide each `x` up to $\sqrt{x}$: **$O(N\sqrt{N})$** | **Sieve of Eratosthenes:** **$O(N \log \log N)$** | Crosses multiples forward (`j = i*i; j += i`) in array instead of factoring repeatedly ($\sum \frac{N}{p} \approx N \ln \ln N$) |
+
+```java
+// Brute force O(min(a,b)) vs Euclid O(log min(a,b)): for (10^9, 10^9-1), brute = 10^9 ops; Euclid = 2 steps!
+int gcdBrute(int a, int b) { for (int d = Math.min(a, b); d >= 1; d--) if (a % d == 0 && b % d == 0) return d; return 1; }
+```
+
 ### GCD LCM - Euclid
 > 🍰 **Cutting a cake into the largest equal square tiles:** repeatedly cut off the biggest multiple of the smaller side; what's left defines the next smaller tile.
 
@@ -1447,6 +1687,14 @@ Time **O(n log log n)**, Space O(n). Optimise with `BitSet`, odd-only sieve, or 
 ---
 
 ## 2.5 Bit Manipulation
+
+> [!info] Evolutionary Comparison: Replacing Heap Collections with Hardware Bit Registers
+> When representing a subset over $\le 32$ (or $\le 64$) boolean flags:
+> | Representation | Space per Set (Java) | Union (`A ∪ B`) / Intersect | Membership Check | Cache & GC Impact |
+> |---|---|---|---|---|
+> | `HashSet<Integer>` ($N$ items) | ~32B/entry + 16B `Integer` $\approx$ **1.5 KB+** | $O(N)$ loop | $O(1)$ + hash/pointer | Heavy heap allocation & GC churn |
+> | `boolean[32]` array | 16B header + 32B = **48B** | $O(32)$ loop | $O(1)$ bounds check | 1 array ref + heap indirection |
+> | **`int` 32-bit Bitmask** | **4 bytes** (stack/register!) | **1 CPU cycle** (bitwise OR / AND) | **1 cycle** (`(m >> i) & 1`) | **Zero heap alloc**, usable directly as `dp[mask]` array index! |
 
 ### 1. Core Concept and Analogy
 Integers are **rows of light switches** (bits). Bitwise operators flip, test, and combine switches in a single CPU instruction.
@@ -1612,6 +1860,34 @@ Most bit tricks are **O(1)** for 32/64-bit values or **O(n)** over arrays, with 
 > Dummy nodes • [[#3.1 Linked Lists|Fast and Slow Pointers]] • Cycle detection (Floyd) • Reversal (iterative + recursive) • Stack with `ArrayDeque` • [[#3.3 Monotonic Stack|Monotonic Stack]] • Queue & [[#3.4 Queues (FIFO) and Deque Applications|Monotonic Deque]]
 
 ## 3.1 Linked Lists
+
+### 0. The Evolutionary Journey: Array vs. Singly vs. Doubly Linked List
+```mermaid
+flowchart LR
+    SA["Static Array O(1) index"] -->|"Bottleneck: Fixed capacity"| AL["ArrayList O(1) index + O(1) amort append"]
+    AL -->|"Bottleneck: O(N) mid-insert / shift & huge contiguous resize"| SLL["Singly Linked List O(1) head insert/splice"]
+    SLL -->|"Bottleneck: Cannot remove arbitrary known node without prev pointer"| DLL["Doubly Linked List O(1) arbitrary remove / tail pop"]
+```
+
+| Dimension | `int[]` / `ArrayList<E>` | Singly Linked List (`Node`) | Doubly Linked List (`prev` + `next`) |
+|---|---|---|---|
+| **Random Access `get(i)`** | **$O(1)$** | $O(N)$ | $O(N)$ ($O(\min(i, N-i))$) |
+| **Insert / Remove at Head** | $O(N)$ (shift) | **$O(1)$** | **$O(1)$** |
+| **Delete Given `Node` Ref** | $O(N)$ | $O(N)$ (need `prev`) | **$O(1)$** (`node.prev.next = node.next`) |
+| **JVM Memory Overhead** | 4B/int or ~4B ref/slot (16B if boxed) | ~24B/node + element | **~32B/node** + element |
+| **CPU Cache Locality** | **Excellent (contiguous)** | Poor (random heap nodes) | Poor (random heap nodes) |
+| **Winning Interview Pattern** | Default sequence, binary search, sort | Fast/slow pointers, cycle detection, merge $K$ lists | **LRU / LFU Cache** (`HashMap` + `DLL`), Browser history |
+
+```java
+// Why Arrays lose at head/middle splice vs Linked Lists — and why Singly loses at known-node delete:
+// 1. ArrayList.add(0, x): System.arraycopy shifts all N elements right -> O(N) per insert!
+// 2. Singly Node prepend: n.next = head; head = n; -> O(1), BUT deleting a middle ref 'target' needs prev!
+// 3. Doubly Node delete(target) given direct ref (e.g. from HashMap in LRU): O(1) with ZERO traversal:
+void removeKnownNode(DNode target) {
+    target.prev.next = target.next;
+    target.next.prev = target.prev;
+}
+```
 
 ### 1. Core Concept and Analogy
 A linked list is a **scavenger hunt**: each clue (node) holds a value and tells you where the next clue is. No index jumping — you must follow the trail.
@@ -1820,6 +2096,17 @@ flowchart LR
 
 ## 3.2 Stacks (LIFO) with ArrayDeque
 
+### 0. The Evolutionary Journey: From Fixed Stack Arrays & Synchronized `Vector` to `ArrayDeque`
+| Implementation | Thread Lock Overhead? | Cache & Memory Footprint | Dynamic Growth? | Verdict |
+|---|---|---|---|---|
+| **Raw `int[]` + `top` index** | None | **4B / primitive** (best L1 locality) | Fixed size | Fastest inside tight hot loops (`N` known) |
+| **`java.util.Stack<E>` (Legacy)** | **Yes (every call locked)** | `Vector` + boxed `Object`s | Yes ($2\times$) | **Avoid**: slow monitor locks + breaks LIFO via `get(i)` |
+| **`LinkedList<E>` as `Deque`** | None | **~24B `Node` alloc per push** | Yes | Wastes GC cycles & misses CPU cache lines |
+| **`ArrayDeque<E>` (Recommended)** | None | Circular contiguous `Object[]` | **Yes ($2\times$)** | **Optimal JCF stack/queue** ($O(1)$ amortized, cache friendly) |
+
+> [!info] Why Min-Stack Evolves Beyond Naive $O(N)$ `getMin()`
+> Scanning the stack whenever `getMin()` is called takes $O(N)$. Storing a parallel `(value, runningMinSoFar)` tuple on every push records history *monotonically* with zero extra passes → **$O(1)$ `push`, `pop`, `top`, and `getMin`**.
+
 ### 1. Core Concept and Analogy
 A **stack of plates**: you can only add or remove from the top. Last In, First Out.
 
@@ -1843,6 +2130,12 @@ flowchart TB
 > - "**min stack**: get min in O(1)"
 
 ### 3. Java Implementation and Methods
+
+> [!warning] Never Use Legacy `java.util.Stack<E>`
+> 1. `Stack` extends `Vector` (JDK 1.0): **every single method (`push`, `pop`, `peek`) acquires a `synchronized` monitor lock**, adding pointless overhead in single-threaded DSA code.
+> 2. **Broken Encapsulation:** Extending `Vector` leaks `stack.get(i)` and `stack.add(idx, val)`, violating strict LIFO semantics.
+> 3. **Why `ArrayDeque` beats `LinkedList`:** `ArrayDeque` stores elements in a contiguous circular array (power-of-two capacity, amortized $O(1)$ grow) with **zero `Node` wrapper allocations** and vastly better CPU cache locality. Only choose `LinkedList` if you explicitly need `null` elements or $O(1)$ `Iterator.remove()`.
+
 > [!info] Use `Deque<Integer> stack = new ArrayDeque<>();`
 > | Stack op | Method | Notes |
 > |---|---|---|
@@ -1961,6 +2254,35 @@ All stack ops O(1); the above algorithms are **O(n)** time, **O(n)** space (Min 
 ---
 
 ## 3.3 Monotonic Stack
+
+### 0. The Evolutionary Journey: From $O(N^2)$ Forward Scan to $O(N)$ Dominated Pruning
+| Approach (Next Greater Element) | Time | Space | Bottleneck / Why Evolve? |
+|---|---|---|---|
+| **Brute Force Nested Loop** | $O(N^2)$ | $O(1)$ | For every index `i`, repeatedly walks past smaller intermediate bars (`j = i+1..n`) |
+| **BST / `TreeSet` of Waiting Indices** | $O(N \log N)$ | $O(N)$ | Resolves waiting elements `< curr` without re-scanning, **but pays $O(\log N)$ per insert/pop** |
+| **Monotonic Stack (`ArrayDeque`)** | **$O(N)$** | $O(N)$ | Waiting unresolved elements are *automatically* sorted monotonically on the stack! Each element enters once and pops at most once → $2N$ operations total |
+
+```java
+// Stage 1 (Brute Force O(N^2)): Re-scans already-eliminated smaller bars for EVERY i.
+int[] nextGreaterBrute(int[] nums) {
+    int[] ans = new int[nums.length]; Arrays.fill(ans, -1);
+    for (int i = 0; i < nums.length; i++)
+        for (int j = i + 1; j < nums.length; j++)
+            if (nums[j] > nums[i]) { ans[i] = nums[j]; break; }
+    return ans;
+}
+
+// Stage 2 (Monotonic Stack O(N)): Each index is pushed ONCE and popped AT MOST ONCE -> <= 2N ops total!
+int[] nextGreaterMonotonic(int[] nums) {
+    int[] ans = new int[nums.length]; Arrays.fill(ans, -1);
+    Deque<Integer> st = new ArrayDeque<>();       // holds indices awaiting a strictly greater element
+    for (int i = 0; i < nums.length; i++) {
+        while (!st.isEmpty() && nums[st.peek()] < nums[i]) ans[st.pop()] = nums[i];
+        st.push(i);
+    }
+    return ans;
+}
+```
 
 ### 1. Core Concept and Analogy
 > 🎤 **A crowd photo from the side:** people standing in a line; each person can only see the first *taller* person ahead. As you walk along, anyone shorter than the newcomer is "dominated" and will never be the answer again — remove them. What's left in the stack is always monotone.
@@ -2112,6 +2434,34 @@ For each bar popped, the stack guarantees: the new top is the **previous smaller
 ---
 
 ## 3.4 Queues (FIFO) and Deque Applications
+
+### 0. The Evolutionary Journey: Sliding Window Maximum (`O(N*K)` → `O(N log K)` → `O(N)` Monotonic Deque)
+```mermaid
+flowchart LR
+    BF["1. Scan Every Window of Size K: O(N * K)"] -->|"Bottleneck: Recomputes overlapping K-1 items every step"| PQ["2. Max-Heap / TreeMap: O(N log K)"]
+    PQ -->|"Bottleneck: Pays O(log K) heapify & keeps stale/dominated elements"| MD["3. Monotonic Deque: O(N) - Discards dominated & out-of-window elements immediately"]
+```
+
+| Strategy (LC 239 Sliding Window Max) | Time | Space | Bottleneck / Why Evolve? |
+|---|---|---|---|
+| **Brute Force Window Scan** | $O(N \cdot K)$ | $O(1)$ | For $N=10^5, K=5\times 10^4$, performs $2.5 \times 10^9$ comparisons (TLE) |
+| **Max-Heap (Lazy Deletion) / `TreeMap`** | $O(N \log K)$ | $O(N)$ / $O(K)$ | Logarithmic tree/heap updates; heap accumulates stale expired elements |
+| **Monotonic Decreasing `ArrayDeque`** | **$O(N)$** | $O(K)$ | Any older smaller element behind a newcomer can **never** win any future window — evict from `back`! |
+
+```java
+// Monotonic Deque breakthrough: stores INDICES in decreasing value order so front == window max!
+int[] maxSlidingWindowOpt(int[] nums, int k) {
+    int[] res = new int[nums.length - k + 1];
+    Deque<Integer> dq = new ArrayDeque<>();
+    for (int i = 0; i < nums.length; i++) {
+        if (!dq.isEmpty() && dq.peekFirst() <= i - k) dq.pollFirst();       // 1. evict expired left idx
+        while (!dq.isEmpty() && nums[dq.peekLast()] <= nums[i]) dq.pollLast(); // 2. evict dominated tails
+        dq.offerLast(i);
+        if (i >= k - 1) res[i - k + 1] = nums[dq.peekFirst()];
+    }
+    return res;
+}
+```
 
 ### 1. Core Concept and Analogy
 A **ticket line**: first person in is first served. A **deque** is a line you can join or leave from both ends (like a shared hallway).
@@ -2269,6 +2619,22 @@ public class QueuePatterns {
 > Tree properties • 4 traversals (recursive + iterative) • Views (top/bottom/left/right/vertical) • [[#4.3 Morris Traversal (O(1) Space)|Morris Traversal]] • Serialization • [[#4.4 Serialization Deserialization and Lowest Common Ancestor|Lowest Common Ancestor]] • BST validation, successor/predecessor • Red-Black tree concept (`TreeMap`)
 
 ## 4.1 Core Properties and Traversals
+
+### 0. The Evolutionary Journey: From Linear Chains to Hierarchical Trees & Iterative Stacks
+```mermaid
+flowchart LR
+    LL["Linear Array / List: O(N) search or O(N) insert"] -->|"Need fast dynamic hierarchy"| BT["Binary Tree + Recursive DFS: Clean, O(H) JVM stack"]
+    BT -->|"Bottleneck: Skewed tree H = 10^5 causes StackOverflowError"| IT["Iterative Stack DFS (ArrayDeque): Heap stack handles H = 10^5"]
+    IT -->|"Want shortest depth / level grouping?"| BFS["Level-Order BFS: O(W) queue"]
+    IT -->|"Need O(1) extra space?"| MOR["Morris Traversal: O(1) pointer threading"]
+```
+
+| Traversal Engine | Extra Space | Max Safe Depth ($H$) | Ordering & Heap Cost | When to Choose |
+|---|---|---|---|---|
+| **Recursive DFS** | $O(H)$ JVM call stack | ~$10^4$ (`StackOverflowError` above!) | Minimal code, zero explicit objects | Balanced trees, LeetCode $N \le 10^4$ |
+| **Iterative `ArrayDeque` DFS** | $O(H)$ heap deque | Unlimited (bounded by RAM) | Small contiguous array | Production code / deep skewed trees |
+| **Level-Order `ArrayDeque` BFS** | $O(W)$ (up to $N/2$) | Unlimited | Level-by-level grouping | Minimum depth, right/top views, shortest hops |
+| **Morris Threaded Traversal** | **$O(1)$** | Unlimited | Mutates & restores `right` pointers | Strict $O(1)$ extra memory follow-up |
 
 ### 1. Core Concept and Analogy
 A tree is a **company org chart**: one CEO (root), each manager (node) has direct reports (children), no loops. A **binary** tree allows ≤ 2 children. Recursion is the natural fit because every subtree is itself a tree.
@@ -2478,6 +2844,13 @@ public class TreeTraversals {
 
 ## 4.2 Tree Views and Layouts
 
+### 0. The Evolutionary Journey: From `O(N log N)` DFS Sorting to `O(N)` BFS Column Bucketing
+| Approach | Time | Why Evolve? |
+|---|---|---|
+| **DFS + Full Node Sort (`(col, row, val)`)** | $O(N \log N)$ | DFS can reach a deep `(row=5, col=0)` node *before* shallow `(row=1, col=0)`, forcing extra sorting |
+| **BFS + `TreeMap<col, List>`** | $O(N \log C)$ | BFS guarantees shallow-to-deep row order natively; `TreeMap` sorts $C$ columns automatically |
+| **BFS + `HashMap<col, List>` + `minCol..maxCol`** | **$O(N)$** | Tracking `minCol`/`maxCol` bounds removes `TreeMap` $\log C$ comparisons completely! |
+
 ### 1. Core Concept and Analogy
 Imagine **photographing the tree** from different sides: from the top (what's visible looking down), bottom, left, right. Assign each node a **horizontal distance (HD)** from the root: left child = `HD − 1`, right child = `HD + 1`.
 
@@ -2628,6 +3001,21 @@ BFS views: **O(n log c)** with `TreeMap`, **O(n)** with min/max-col array; Space
 
 ## 4.3 Morris Traversal (O(1) Space)
 
+### 0. The Evolutionary Journey: Cutting Traversal Space from $O(H)$ to $O(1)$
+| Approach | Time | Extra Space | Bottleneck / Why Evolve? |
+|---|---|---|---|
+| **Recursive DFS** | $O(N)$ | $O(H)$ call stack | Worst-case skewed tree ($H = N$) causes **JVM `StackOverflowError`** (~1MB default stack) |
+| **Iterative DFS (`ArrayDeque`)** | $O(N)$ | $O(H)$ heap deque | Avoids `StackOverflowError`, **but still allocates $O(N)$ heap memory** on skewed trees |
+| **Morris Threaded Traversal** | $O(N)$ (each edge visited $\le 3\times$) | **$O(1)$** (reuses null `right` pointers) | Temporarily borrows empty `predecessor.right` slots as return addresses, then restores tree intact |
+
+```java
+// How Iterative Stack O(H) evolves into Morris O(1): replace explicit Deque backtrack with predecessor.right!
+// Iterative (O(H) heap):  while (cur != null) { st.push(cur); cur = cur.left; } cur = st.pop(); visit(cur); cur = cur.right;
+// Morris (O(1) space):    find pred = cur.left..rightmost;
+//                         if (pred.right == null) { pred.right = cur; cur = cur.left; } // push return link
+//                         else { pred.right = null; visit(cur); cur = cur.right; }      // pop & restore
+```
+
 ### 1. Core Concept and Analogy
 Instead of a stack to remember where to return, **temporarily thread a bread-crumb**: the inorder predecessor's right pointer (normally `null`) is pointed back at the current node. Then, after finishing the left subtree, you follow the crumb home — and remove it (tree restored).
 
@@ -2717,6 +3105,30 @@ Time **O(n)**, Space **O(1)**.
 ---
 
 ## 4.4 Serialization Deserialization and Lowest Common Ancestor
+
+> [!info] Evolutionary Progression: Serialization & Lowest Common Ancestor (LCA)
+> | Problem | Stage 1 (Brute / Extra RAM) | Stage 2 (Optimized Structural Pass) | Multi-Query / BST Escalation |
+> |---|---|---|---|
+> | **Serialize Tree** | Store Preorder + Inorder ($O(N)$, breaks if duplicates exist!) | **Preorder + `#` null markers ($O(N)$):** handles arbitrary duplicates uniquely | Level-order BFS (same $O(N)$) |
+> | **Single LCA Query** | Store root-to-`p` and root-to-`q` `List<TreeNode>` ($O(H)$ heap lists) | **Single-pass Postorder DFS ($O(H)$ stack, $O(1)$ aux):** bubble matched node upward | **BST LCA ($O(1)$ space iterative):** split where `p < node < q` |
+> | **$Q$ LCA Queries ($Q=10^5$)** | Run DFS per query ($O(Q \cdot N)$ TLE) | Build `parent` map once + ancestor set | **Binary Lifting (`up[u][k]`):** $O(N \log N)$ build, **$O(\log N)$ per query** |
+
+```java
+// LCA Evolution: Path-Lists (allocates two lists) -> Single-Pass Postorder (O(1) aux) -> BST Iterative (O(1) space!)
+TreeNode lcaGeneral(TreeNode root, TreeNode p, TreeNode q) {
+    if (root == null || root == p || root == q) return root;
+    TreeNode l = lcaGeneral(root.left, p, q), r = lcaGeneral(root.right, p, q);
+    return (l != null && r != null) ? root : (l != null ? l : r);
+}
+TreeNode lcaBSTIterative(TreeNode cur, TreeNode p, TreeNode q) {  // O(H) time, ZERO recursion stack!
+    while (cur != null) {
+        if (p.val < cur.val && q.val < cur.val) cur = cur.left;
+        else if (p.val > cur.val && q.val > cur.val) cur = cur.right;
+        else return cur;
+    }
+    return null;
+}
+```
 
 ### Serialization - Concept and Analogy
 > 📦 **Flat-pack furniture:** turn a 3D structure into a flat list with enough instructions (null markers) to rebuild it exactly.
@@ -2834,6 +3246,23 @@ LCA(5, 1) = 3 • LCA(5, 4) = 5 (a node can be its own ancestor).
 
 ## 4.5 BST Properties, Validation, Successor Predecessor, Balanced Trees
 
+### 0. The Evolutionary Journey: From Static Binary Search to Self-Balancing Trees
+```mermaid
+flowchart LR
+    SA["Sorted Array + Binary Search"] -->|"Bottleneck: Insert/Delete shifts O(N)"| BST["Naive BST"]
+    BST -->|"Bottleneck: Sorted inserts degenerate height to O(N)"| AVL["AVL Tree (Strict Height <= 1.44 log N)"]
+    AVL -->|"Bottleneck: Up to O(log N) cascading rotations on delete"| RB["Red-Black Tree / Java TreeMap (Max 2-3 Rotations)"]
+    RB -->|"Need O(1) exact match without order?"| HM["HashMap (O(1) unordered)"]
+```
+
+| Structure | Search | Insert / Delete | Worst-Case Height | Rotations / Rebalance | Ordering & Range Ops |
+|---|---|---|---|---|---|
+| Sorted Array | $O(\log N)$ | $O(N)$ (shift) | Static | None | Binary search / slice |
+| Unbalanced BST | $O(H)$ | $O(H)$ | **$O(N)$ skewed!** | None | Inorder sorted, degrades linearly |
+| **AVL Tree** | $O(\log N)$ | $O(\log N)$ | **$\le 1.44 \log_2 N$** (fastest lookup) | Insert $\le 2$; **Delete up to $O(\log N)$** | Strict height difference $\le 1$ |
+| **Red-Black (`TreeMap`)** | $O(\log N)$ | **$O(\log N)$** | $\le 2 \log_2(N+1)$ | **Insert $\le 2$, Delete $\le 3$ rotations** | `floorKey`, `ceilingKey`, `subMap` |
+| `HashMap` / `HashSet` | $O(1)$ avg | $O(1)$ amort. | N/A (buckets) | Rehash $O(N)$ at $\alpha=0.75$ | **None** |
+
 ### 1. Core Concept and Analogy
 A BST is a **phone book with a built-in binary search**: at each node, everything left is smaller, everything right is larger, so each comparison halves the search space (if balanced).
 
@@ -2873,6 +3302,17 @@ flowchart LR
 | AVL | heights differ ≤ 1 | ≤ 1.44 log n (stricter → faster lookup) | read-heavy |
 | **Red-Black** | colours: root black, no red-red parent/child, equal black-height on all paths | ≤ 2 log(n+1) | `TreeMap`, `TreeSet`, `HashMap` buckets, Linux scheduler |
 | B-Tree / B+ | multi-way nodes | log_m n | DBs, filesystems |
+
+> [!quote] Interview Trade-off: Why Did Java's `TreeMap` Choose Red-Black Over AVL?
+> Both give $O(\log N)$ lookup, insert, and delete. **AVL** maintains stricter balance ($\lvert h_L - h_R \rvert \le 1$), making lookups ~20–30% shallower—ideal for read-heavy in-memory indexes. **Red-Black** relaxes height to $2\log_2(N+1)$ in exchange for **at most 2 rotations on insert and 3 on delete** ($O(1)$ structural mutations vs. $O(\log N)$ upward rotation cascades on AVL deletion), which wins in general-purpose write-intensive workloads like `TreeMap`, `HashMap` JDK 8 buckets, and the Linux CFS scheduler. Choose `TreeMap` over `HashMap` ONLY when you need sorted iteration or $O(\log N)$ range/neighbor queries (`floorKey`, `ceilingKey`, `subMap`).
+
+```java
+// Where TreeMap wins cleanly over HashMap in O(log N) — operations HashMap needs O(N) to answer:
+TreeMap<Integer, String> calendar = new TreeMap<>();
+calendar.put(10, "Standup"); calendar.put(20, "Design Review");
+Integer prevMeeting = calendar.floorKey(15);   // O(log N) -> 10! (HashMap requires scanning all keys!)
+var windowMeetings = calendar.subMap(10, true, 20, false); // O(log N) range view
+```
 
 **Rotations** fix imbalance in O(1) while preserving BST ordering:
 ```mermaid
@@ -3074,6 +3514,73 @@ public class BSTPatterns {
 
 ## 5.1 The Trie (Prefix Tree)
 
+### 0. The Evolutionary Journey: Why We Invented the Trie (`O(N*L)` → `O(L)`)
+Suppose you have $N = 10^6$ words of average length $L = 20$ and need **autocomplete (`startsWith("app")`)**, lexicographic traversal, and dynamic insertions. Watch how every predecessor structure hits a structural wall:
+
+```mermaid
+flowchart LR
+    LS["1. Linear Search O(N * L)"] -->|"Bottleneck: Scans all N strings per query"| BS["2. Sorted Array + Binary Search O(L log N)"]
+    BS -->|"Bottleneck: Static array - dynamic insert shifts O(N)"| TS["3. Balanced BST TreeSet O(L log N) Dynamic"]
+    TS -->|"Bottleneck: Still compares O(log N) full strings per hop; wastes common prefix chars"| HS["4. HashSet O(L) Average Exact Match"]
+    HS -->|"Bottleneck: Hashing scrambles prefixes - startsWith() degrades to O(N * L)"| TR["5. Trie Prefix Tree O(L) Independent of N + Prefix Sharing"]
+```
+
+> [!info] Evolutionary Leap & Bottleneck Analysis
+> 1. **Linear Search on `String[]` ($O(N \cdot L)$):** Checks `word.startsWith(prefix)` on every string—completely unusable at scale ($2 \times 10^7$ comparisons per keystroke).
+> 2. **Binary Search on Sorted `String[]` ($O(L \log N)$):** Cuts comparisons logarithmically using `Arrays.binarySearch`, **but any dynamic `insert` shifts $O(N)$ elements** and each comparison still compares prefixes from index `0`.
+> 3. **`TreeSet<String>` / Balanced BST ($O(L \log N)$):** Supports dynamic inserts and ordered `ceiling("app")` range scans, **yet pays $\log N$ string comparisons at tree levels and stores duplicate copies of `"app..."` across every node**.
+> 4. **`HashSet<String>` ($O(L)$ exact lookup):** Optimal for `contains(word)` because hashing takes $O(L)$ to hash the string once + $O(1)$ bucket lookup. **Fatal flaw:** hashing destroys character ordering! Asking `"give all words starting with pre"` forces scanning all $N$ keys ($O(N \cdot L)$) unless you materialize all $L$ prefixes separately ($O(N \cdot L^2)$ RAM!).
+> 5. **[[#5.1 The Trie (Prefix Tree)|The Trie]] ($O(L)$ independent of $N$!):** Factors shared prefixes into tree edges (`c -> a -> t` and `c -> a -> r` share `c -> a`). Both `search(word)` and `startsWith(prefix)` take **$O(L)$ time regardless of whether the dictionary has $10^2$ or $10^7$ words**, eliminating hash collisions and ordering prefixes natively!
+
+### 0.1 Side-by-Side Comparison Matrix: String Dictionary & Prefix Structures
+| Data Structure | Exact Lookup | `startsWith(prefix)` | Dynamic Insert | Shared Prefix Compression | Memory & JVM Notes | Winning Scenario |
+|---|---|---|---|---|---|---|
+| Unsorted `List<String>` | $O(N \cdot L)$ | $O(N \cdot L)$ | $O(1)$ | None | Minimal per-item overhead | Tiny word lists ($N \le 20$) |
+| Sorted `String[]` + Binary Search | $O(L \log N)$ | $O(L \log N)$ (lower bound) | $O(N)$ shift | None | Best cache locality | Static immutable dictionaries |
+| `TreeSet<String>` (Red-Black) | $O(L \log N)$ | $O(L \log N)$ (`subSet`) | $O(L \log N)$ | None | ~40B `Entry` + full `String` copies | Sorted dynamic iteration |
+| `HashSet<String>` | **$O(L)$** avg | **$O(N \cdot L)$** broken! | $O(L)$ amort. | None (or $O(NL^2)$ pre-hashed) | ~32B `Node` + full `String`s | Pure exact lookup (Word Ladder, 2Sum) |
+| **Trie (`TrieNode[26]`)** | **$O(L)$** worst | **$O(L)$** worst | **$O(L)$** | **Yes (merges shared prefixes)** | ~120B per node (`26` refs = 104B + header); use `Map` for Unicode | **Autocomplete, spellcheck, Word Search II, Bitwise XOR Max** |
+
+### 0.2 Code Evolution & Numerical Cost Breakdown ($N = 10^6$ words, avg length $L = 20$)
+Compare how each structure answers `startsWith("app")` + `insert("apple")`:
+
+```java
+// 1. Linear Search on List<String> — ~20,000,000 char compares per keystroke!
+boolean startsWithLinear(List<String> dict, String prefix) {
+    for (String w : dict) if (w.startsWith(prefix)) return true;   // O(N * L)
+    return false;
+}
+
+// 2. Binary Search on Sorted String[] — ~400 char compares static, BUT insert("apple") shifts 500K items!
+boolean startsWithBinarySearch(String[] sorted, String prefix) {
+    int idx = Arrays.binarySearch(sorted, prefix);
+    if (idx < 0) idx = -(idx + 1);                                 // first string >= prefix in O(L log N)
+    return idx < sorted.length && sorted[idx].startsWith(prefix);
+}
+
+// 3. TreeSet<String> — O(L log N) dynamic, ~40B node + NO prefix sharing across "apple"/"apply"/"application"
+boolean startsWithTreeSet(TreeSet<String> set, String prefix) {
+    String ceil = set.ceiling(prefix);                             // ~20 log2(10^6) ≈ 400 comparisons
+    return ceil != null && ceil.startsWith(prefix);
+}
+
+// 4. HashSet<String> — O(L) = 20 steps for EXACT search(), BUT CANNOT do startsWith() without O(N*L) scan!
+// Pre-storing all L prefixes into HashSet bloats RAM by 20x (O(N * L^2)) just to mimic Trie!
+
+// 5. Trie — O(L) = <= 20 array jumps REGARDLESS of whether N = 100 or N = 10^7!
+boolean startsWithTrie(TrieNode root, String prefix) {
+    TrieNode cur = root;
+    for (int i = 0; i < prefix.length(); i++) {
+        cur = cur.children[prefix.charAt(i) - 'a'];
+        if (cur == null) return false;                             // fails on 1st mismatched char!
+    }
+    return true;
+}
+```
+> [!abstract] JVM Memory Anatomy: `TrieNode[26]` vs. `HashMap<Character, TrieNode>`
+> - Each `new TrieNode()` with `TrieNode[26]` takes ~16B object header + 16B array header + $26 \times 4\text{B}$ compressed oops = **~136 bytes per node**, even if a deep node only has 1 non-null child (`z -> e -> b -> r -> a` allocates 25 null pointers per level!).
+> - Switching deep or Unicode alphabets to `Map<Character, Node>` eliminates wasted empty slots at the cost of ~32B per `HashMap$Node` + `Character` boxing and slower hashing vs. a $O(1)$ array offset `ch - 'a'`. Production Tries solve both using a **Radix Tree (Compressed Trie)** that collapses single-child chains (`"ebr"` into 1 edge).
+
 ### 1. Core Concept and Analogy
 A trie is a **dictionary tabbed by letters**: to look up "cat", open tab `c`, then sub-tab `a`, then `t`. Words that share prefixes **share** tabs, so prefix queries are instant.
 
@@ -3203,6 +3710,13 @@ Compared to `HashSet<String>`: same O(L) lookup (hash computing is O(L)) but tri
 
 ## 5.2 Bitwise Trie and Suffix Tries
 
+> [!info] Evolutionary Leap: Why Bitwise Trie Beats Both Nested Loops ($O(N^2)$) & HashSet Prefixes
+> | Approach (Maximum XOR) | Time | Space | Bottleneck / Unique Advantage |
+> |---|---|---|---|
+> | **Brute Pairwise Loop (`nums[i] ^ nums[j]`)** | $O(N^2)$ | $O(1)$ | $10^5$ numbers $\implies 5 \times 10^9$ pairs (TLE) |
+> | **Greedy Prefix `HashSet` (MSB $\to$ LSB)** | $O(32N)$ | $O(N)$ (`HashSet` per bit) | Works well for static max XOR (LC 421), **but fails when queries require `nums[j] <= limit`!** |
+> | **0/1 Bitwise Trie (`Node[2]`)** | **$O(32N)$** | $O(32N)$ | Traverses MSB $\to$ LSB preferring `bit ^ 1`; easily handles **offline queries** (LC 1707), XOR $\le K$ counts (LC 1803), and dynamic deletes! |
+
 ### Bitwise Trie - Maximum XOR of Two Numbers
 > 🏁 **Greedy racer:** to maximise `a ^ b`, for each number try to pick a partner whose bit is the *opposite* at the highest bit first. A binary trie over the 31/32 bits lets you walk "opposite child if it exists".
 
@@ -3270,6 +3784,10 @@ Problem Bank: 🟡 Longest Duplicate Substring (1044, binary search + rolling ha
 ---
 
 ## 5.3 Trie + DFS Backtracking - Word Search II
+
+> [!info] Evolutionary Leap: Per-Word DFS (`LC 79 × W`) vs. Single Trie-Guided Board DFS + Leaf Pruning
+> - **Naive Predecessor (`for (word : words) exist(board, word)`):** Runs full grid DFS $W$ separate times ($O(W \cdot R \cdot C \cdot 4^L)$). If 10,000 dictionary words share `"oath..."`, naive DFS re-explores `"oath"` cells 10,000 times!
+> - **Shared Trie Breakthrough:** Traverses the board **once** using a moving `TrieNode` pointer ($O(R \cdot C \cdot 4^L)$ shared), immediately pruning prefixes absent from the entire dictionary. Setting `cur.word = null` avoids `HashSet` deduplication, and decrementing child counts (**leaf pruning**) trims exhausted branches so found words are never re-walked.
 
 ### 1. Concept and Analogy
 Searching each word separately on the board repeats work. Instead, **walk the board once while walking the trie**: you only continue along a path if it is a prefix of *some* word. The trie acts as a *radar* that prunes dead branches.
@@ -3355,6 +3873,30 @@ Time **O(R·C·4·3^(L−1))** worst-case (L = max word length) but heavily prun
 ---
 
 ## 5.4 Segment Trees and Fenwick Trees
+
+### 0. The Evolutionary Journey: Range Query & Dynamic Update Structures
+```mermaid
+flowchart LR
+    NA["Naive Loop: O(1) update / O(N) query"] -->|"Bottleneck: Queries too slow"| PS["Prefix Sum: O(1) query / O(N) update"]
+    PS -->|"Bottleneck: Rebuilds entire prefix array on mutation"| SQ["Sqrt Decomposition: O(sqrt N) update & query"]
+    SQ -->|"Bottleneck: Still polynomial O(sqrt N)"| BIT["Fenwick Tree (BIT): O(log N) invertible ops (sum/xor)"]
+    BIT -->|"Bottleneck: Cannot invert min / max / gcd"| ST["Segment Tree: O(log N) ANY associative op"]
+    ST -->|"Bottleneck: Range updates l..r take O(N)"| LP["Segment Tree + Lazy Propagation: O(log N) range update & query"]
+```
+
+```java
+// Why Fenwick (BIT) cannot do Range Min/Max, forcing Segment Tree:
+// Prefix/Fenwick relies on INVERSE subtraction: sum(l..r) = pref(r) - pref(l - 1).
+// min(3, 5, 2) = 2 and min(3, 5, 2, 8) = 2 -> you CANNOT subtract prefixes to isolate min([8])!
+// Segment Tree stores associative internal summaries cleanly without needing subtraction:
+void updateSeg(int node, int l, int r, int idx, int val, int[] tree) {
+    if (l == r) { tree[node] = val; return; }
+    int mid = (l + r) >>> 1;
+    if (idx <= mid) updateSeg(2 * node, l, mid, idx, val, tree);
+    else            updateSeg(2 * node + 1, mid + 1, r, idx, val, tree);
+    tree[node] = Math.min(tree[2 * node], tree[2 * node + 1]);   // works for ANY associative op!
+}
+```
 
 ### 1. Core Concept and Analogy
 > 🏢 **A corporate reporting hierarchy:** each manager stores the **total** for their team. To get the total for any range of employees you combine a few managers' totals instead of asking every employee. If one employee's number changes, only their chain of managers updates (log n).
@@ -3575,6 +4117,38 @@ class CountSmaller {
 
 ## 6.1 PriorityQueue - Min-Heap, Max-Heap, Custom Comparators
 
+### 0. The Evolutionary Journey: Finding the Running Minimum Fast
+When processing streaming tasks or shortest paths (`"always give me the current smallest/largest element"`), maintaining *full* sorted order is wasteful—we only need the extreme element at the root!
+
+```mermaid
+flowchart LR
+    UA["Unsorted Array: O(1) push / O(N) pop-min"] -->|"Bottleneck: Pop scans every item"| SA["Sorted Array: O(N) push / O(1) pop-min"]
+    SA -->|"Bottleneck: Maintains FULL total order via O(N) shifts"| BST["Balanced BST TreeSet: O(log N) push & pop"]
+    BST -->|"Bottleneck: Total order overkill + 40B nodes + poor cache"| HEAP["Binary Heap PriorityQueue: Contiguous Array O(1) peek, O(log N) push/pop, O(N) heapify"]
+```
+
+| Structure | `peekMin()` | `push(x)` | `pollMin()` | Build from $N$ items | Cache & Memory | Exact Winning Scenario |
+|---|---|---|---|---|---|---|
+| Unsorted `ArrayList` | $O(N)$ | $O(1)$ amort. | $O(N)$ | $O(N)$ | Contiguous | Push-only batches with $1$ final min |
+| Sorted Array | $O(1)$ | $O(N)$ (shift) | $O(1)$ (from end) | $O(N \log N)$ | Contiguous | Static stream, zero mid-inserts |
+| `TreeSet` / `TreeMap` | $O(\log N)$ ($O(1)$ cached) | $O(\log N)$ | $O(\log N)$ | $O(N \log N)$ | ~40B nodes, pointer chasing | **Need BOTH min AND max** (double-ended), or $O(\log N)$ arbitrary delete |
+| **`PriorityQueue` (Binary Heap)** | **$O(1)$** (`queue[0]`) | **$O(\log N)$** | **$O(\log N)$** | **$O(N)$ Floyd Heapify!** | **Flat array `Object[]`**, compact | Top-K, Merge K Lists, Dijkstra, Median Stream (note: arbitrary `remove(o)` is $O(N)$!) |
+
+> [!info] Why Bottom-Up Heapify is $O(N)$, Not $O(N \log N)$
+> Calling `pq.offer(x)` $N$ times inserts leaves that sift *up* up to depth $\log N$, costing $\Theta(N \log N)$. Passing a collection into `new PriorityQueue<>(list)` runs Floyd's bottom-up **sift-down** from internal nodes $\lfloor N/2 \rfloor \dots 0$: half the nodes sit at depth $h-1$ (0 swaps), a quarter sift down at most 1 level, etc. $\sum_{k=1}^{\log N} k \cdot \frac{N}{2^{k+1}} \le N = \Theta(N)$.
+
+```java
+// Top-K Evolution (N = 10^7 stream, K = 10):
+// 1. Full Sort:    Arrays.sort(a); return a[n - k]; -> O(N log N) time + O(N) RAM (fails infinite stream!)
+// 2. Bounded Min-Heap of size K -> O(N log K) time, ONLY O(K) RAM (beats sort 3x–10x + streams safely!):
+int topKLargest(int[] nums, int k) {
+    PriorityQueue<Integer> pq = new PriorityQueue<>(k + 1);
+    for (int x : nums) { pq.offer(x); if (pq.size() > k) pq.poll(); } // evicts smaller values
+    return pq.peek();
+}
+// 3. Offline array only (K large, mutation OK): Quickselect -> O(N) expected, O(1) space.
+```
+
 ### 1. Core Concept and Analogy
 > 🏥 **Emergency-room triage:** patients are not served in arrival order but by urgency. The nurse only needs to know *who is most urgent right now*, not a fully sorted list. A heap gives exactly that: O(1) peek of the best, O(log n) to add/remove.
 
@@ -3771,6 +4345,13 @@ public class HeapPatterns {
 
 ## 6.2 Two Heaps - Median of a Data Stream
 
+### 0. The Evolutionary Journey: From $O(N^2 \log N)$ Stream Sorting to $O(\log N)$ Two Heaps
+| Approach (Dynamic Stream Median) | `addNum(x)` | `findMedian()` | $N=5\times 10^4$ Total Cost | Bottleneck / Breakthrough |
+|---|---|---|---|---|
+| **Append + Full `Collections.sort`** | $O(1)$ | $O(N \log N)$ | $\sim 10^{10}$ ops (TLE) | Re-sorts entire array per median query |
+| **Maintain Sorted `ArrayList` (Binary Search + `add(idx, x)`)** | $O(N)$ (shift!) | **$O(1)$** | $\sim 1.25 \times 10^9$ shifts | Contiguous `arraycopy` shifts half the list on average |
+| **Two Complementary Heaps (`low` MaxHeap + `high` MinHeap)** | **$O(\log N)$** | **$O(1)$** | **$\sim 8 \times 10^5$ ops** | We only ever care about the two **middle boundary elements**, never sorted interiors! |
+
 ### 1. Core Concept and Analogy
 > ⚖️ **A see-saw with two piles:** keep the *smaller half* of the numbers in a max-heap (its top is the largest of the small ones) and the *larger half* in a min-heap (its top is the smallest of the large ones). The median sits at the boundary — always one or two peeks away.
 
@@ -3847,6 +4428,32 @@ class IPO {
 ---
 
 ## 6.3 Greedy Algorithms and Interval Scheduling
+
+### 0. The Evolutionary Journey: Greedy vs. Divide & Conquer vs. Dynamic Programming
+```mermaid
+flowchart LR
+    BF["Exhaustive Search / Backtracking O(2^N)"] -->|"Overlapping subproblems exist"| DP["Dynamic Programming: Solves ALL choices & caches"]
+    BF -->|"Independent disjoint subproblems"| DC["Divide and Conquer (MergeSort / QuickSort)"]
+    DP -->|"Wait: One local best choice strictly dominates all others (Greedy Choice Property)"| GR["Greedy Algorithm: O(N log N) or O(N), O(1) state"]
+```
+
+| Paradigm | Subproblem Dependency | Reconsiders Past Choices? | Typical Time / Space | When It Fails → Next Leap |
+|---|---|---|---|---|
+| **Greedy** | Commits to **1** locally best subproblem | **No** (irrevocable choice) | **$O(N \log N)$ / $O(1)\text{--}O(N)$** | Fails when local optimum blocks global optimum → upgrade to **DP** |
+| **Divide & Conquer** | **Independent, non-overlapping** subproblems | No (combines disjoint results) | $O(N \log N)$ / $O(\log N)$ | Repeats identical work if subproblems overlap → add **Memoization** |
+| **Dynamic Programming** | **Overlapping** subproblems explored across *all* choices | Evaluates all transitions mathematically | $O(N^2)$ or $O(N \cdot W)$ / $O(N\text{--}NW)$ | Too slow if choices aren't constrained → prune via **Backtracking / Branch & Bound** |
+
+> [!warning] Classic Counter-Example: Why Greedy Fails 0/1 Knapsack & Arbitrary Coin Change
+> Consider coins `[1, 3, 4]` and `target = 6`:
+> - **Greedy (largest coin first):** Picks `4`, leaving `2`, then picks `1 + 1` → **3 coins** (`4+1+1`). Wrong!
+> - **Optimal (`DP`):** `3 + 3` → **2 coins**.
+> Greedy works ONLY when you can prove the **Exchange Argument** (replacing an arbitrary step in an optimal solution with the greedy choice never worsens the answer — e.g., *earliest end time* in Interval Scheduling, canonical coins `[1, 5, 10, 25]`, Huffman trees, Kruskal/Prim MST).
+
+```java
+// Why Greedy sort key matters: Activity Selection for [1,100], [2,3], [4,5]
+// Sorting by start[0] -> picks [1,100], blocks both [2,3] & [4,5] (count = 1 -> WRONG!).
+// Sorting by end[1]   -> picks [2,3] then [4,5] (count = 2 -> PROVEN OPTIMAL via Exchange Argument!).
+```
 
 ### 1. Core Concept and Analogy
 > 🎒 **Packing at the last minute:** at every step take the locally best-looking choice and never reconsider. It works only when **local optimum ⇒ global optimum**.
@@ -4079,6 +4686,10 @@ Sorting dominates: **O(n log n)** time. After sorting, scans are **O(n)**. Space
 
 ## 7.1 Graph Representation
 
+> [!info] Evolutionary Leap: Choosing Graph Storage by Edge Density ($E$ vs. $V^2$)
+> - **Adjacency Matrix Bottleneck:** Allocates `int[V][V]` ($\Theta(V^2)$ space). At $V = 10^5$ sparse road intersections ($E \approx 2 \times 10^5$), a matrix demands **40 GB of RAM** (instant `OutOfMemoryError`) and iterating neighbors wastes $O(V)$ scanning zeroes.
+> - **Evolution to Adjacency List:** Stores only *existing* edges in $O(V + E)$ space (~10 MB for $10^5$ vertices), turning neighbor traversal from $O(V)$ to $O(\deg(u))$. Keep Matrix only for dense $V \le 500$ graphs (Floyd-Warshall) or $O(1)$ edge existence checks; use **Edge List** when sorting global edges (Kruskal) or relaxing all edges uniformly (Bellman-Ford).
+
 ### 1. Core Concept and Analogy
 > 🗺️ **A road map:** cities are *vertices*, roads are *edges* (one-way = directed, with tolls = weighted).
 
@@ -4162,6 +4773,13 @@ Adjacency list traversal: **O(V+E)**. Matrix traversal: **O(V²)**.
 ---
 
 ## 7.2 BFS - Shortest Path in Unweighted Graphs and Multi-Source BFS
+
+### 0. The Evolutionary Journey: DFS vs. $K\times$ Single-Source BFS vs. Multi-Source BFS
+| Approach (Nearest Zero / Fire Spread on $R\times C$ Grid) | Time | Space | Bottleneck / Breakthrough |
+|---|---|---|---|
+| **DFS** | $O(R \cdot C)$ visit, exponential paths! | $O(R \cdot C)$ | Explores deep winding detours first; first hit is **not** shortest path |
+| **$K$ Separate BFSs (from every zero/fire cell)** | **$O(K \cdot R \cdot C)$** | $O(R \cdot C)$ | On $1000\times 1000$ grid with $5\times 10^5$ sources, does $5\times 10^{11}$ ops (**TLE**) |
+| **Multi-Source BFS (Seed ALL $K$ sources at `dist = 0`)** | **$O(R \cdot C)$** | $O(R \cdot C)$ | Imagine a super-root connecting to all $K$ sources: wave front hits every cell **at most once**! |
 
 ### 1. Core Concept and Analogy
 > 🌊 **A ripple from a dropped stone:** the wave reaches all nodes at distance 1, then distance 2, … The first time a ripple touches a node is the shortest distance.
@@ -4402,6 +5020,21 @@ BFS: **O(V+E)** time, **O(V)** space. Grid: **O(R·C)**. Word ladder: **O(N·L·
 
 ## 7.3 DFS - Components, Cycles, Bipartite
 
+### 0. The Evolutionary Journey: Why Undirected `visited` Fails Directed Cycle Detection
+```java
+// Directed Diamond DAG: 0 -> 1 -> 2 and 0 -> 2 (NO cycle!).
+// - If you reuse undirected `if (visited[v]) return true;` logic: reaching `2` a 2nd time from `0 -> 2`
+//   or `1 -> 2` FALSELY triggers "cycle found!" because `2` was visited along a finished sibling branch.
+// - Evolution to 3-State Coloring:
+//   0 (White) = unseen | 1 (Gray) = ACTIVE on current call stack | 2 (Black) = finished subtree (safe cross-edge!)
+//   A directed cycle exists IFF we see an edge to a GRAY (1) ancestor still on the active recursion stack!
+```
+
+| Problem Type | Undirected Graph Best Tool | Directed Graph Best Tool | Key Structural Difference |
+|---|---|---|---|
+| **Connected Components** | DFS / BFS / DSU $O(V+E)$ | Weakly connected (treat undirected) or **Tarjan SCC** | Directed reachability is asymmetric (`u -> v` $\not\Rightarrow$ `v -> u`) |
+| **Cycle Detection** | `visited` + `v != parent` OR **Union-Find** | **3-Color DFS** (`state == 1`) or **Kahn's `topoCount < V`** | Cross-edges (`state == 2`) are valid in DAGs; **DSU fails directed cycles!** |
+
 ### 1. Core Concept and Analogy
 > 🧭 **Exploring a maze with a ball of string:** go as deep as you can, and when stuck, rewind to the last junction with unexplored passages.
 
@@ -4593,6 +5226,10 @@ DFS: **O(V+E)** time; **O(V)** space (recursion/stack + visited). Grid: **O(R·C
 
 ## 7.4 Topological Sort (Kahn's BFS and DFS)
 
+### 0. The Evolutionary Journey: $O(V^2)$ Indegree Scan vs. Kahn's BFS ($O(V + E)$) vs. Postorder DFS
+- **Naive Algorithm ($O(V^2)$):** Repeat $V$ times: scan all $V$ vertices to find any unvisited node with 0 remaining prerequisites, emit it, decrement neighbors. Scanning the whole vertex array each step costs $V \cdot V = \Theta(V^2)$ even on sparse DAGs ($V = 10^5 \implies$ TLE).
+- **Kahn's Queue Leap ($O(V + E)$):** Precompute `indegree[v]`, seed zero-indegree nodes **once** into an `ArrayDeque` (or `PriorityQueue` for lexicographically smallest order!), and enqueue neighbors immediately when their indegree hits 0. Note: **Kahn's also replaces explicit recursion**, effortlessly tracks minimum **parallel semesters** via level loops, and detects cycles if `count < V` without needing 3 colors!
+
 ### 1. Core Concept and Analogy
 > 🧥 **Getting dressed:** socks before shoes, shirt before jacket. A topological order lists tasks so that every prerequisite comes **before** the task that needs it. Exists **iff** the graph is a **DAG** (no cycles).
 
@@ -4745,6 +5382,35 @@ public class TopoSort {
 ---
 
 ## 7.5 Shortest Paths - Dijkstra and Bellman-Ford
+
+### 0. The Evolutionary Journey: From Unweighted BFS to Negative-Weight Shortest Paths
+Each shortest-path algorithm relaxes an assumption that the previous faster algorithm relied upon:
+
+```mermaid
+flowchart LR
+    DFS["DFS: Finds A path, NOT shortest"] -->|"Bottleneck: Arbitrary depth order"| BFS["BFS: Shortest path for weight = 1 (O(V + E))"]
+    BFS -->|"Weights become 0 or 1"| ZO["0-1 BFS (ArrayDeque): O(V + E)"]
+    ZO -->|"Arbitrary positive weights w >= 0"| DJ["Dijkstra (Min-Heap): O((V + E) log V)"]
+    DJ -->|"Fatal flaw: Greedy finalization breaks with w < 0"| BF["Bellman-Ford / SPFA: O(V * E) handles negative edges + cycle detect"]
+    BF -->|"Need ALL pairs i -> j (V <= 400)?"| FW["Floyd-Warshall: O(V^3) DP"]
+```
+
+### 0.1 Side-by-Side Comparison Matrix: Single-Source Shortest Path Algorithms
+| Algorithm | Weight Constraint | Edge / Queue Mechanic | Time Complexity | Negative Cycle Detect? | Exact Winning Scenario |
+|---|---|---|---|---|---|
+| **Standard BFS** | All edges weight $= 1$ | FIFO `ArrayDeque` | **$O(V + E)$** | N/A | Grids, Word Ladder, unweighted hop counts |
+| **0-1 BFS** | Weights $\in \{0, 1\}$ | `ArrayDeque` (`addFirst(0)`, `addLast(1)`) | **$O(V + E)$** | N/A | Minimum obstacle flips / toll gates (0 cost vs 1 cost) |
+| **Dijkstra** | **Non-negative ($w \ge 0$)** | `PriorityQueue` (Min-Heap) | **$O((V + E) \log V)$** | **No** (infinite loop / wrong) | Road maps, network latency, constrained states (non-negative) |
+| **DAG Shortest Path** | **Any ($w < 0$ OK), no cycles** | Topological order relaxation | **$O(V + E)$** | Acyclic by def | Project scheduling / Longest path in DAG |
+| **Bellman-Ford** | **Any ($w < 0$ allowed)** | $V-1$ passes over Edge List | **$O(V \cdot E)$** | **Yes** (pass $V$ checks) | Negative tolls, **$K$-stops constraint** (LC 787), arbitrage |
+
+```java
+// Counter-example proving WHY BFS fails weighted graphs & Dijkstra fails negative edges:
+// Graph edges: 0 -> 2 (cost 5), 0 -> 1 (cost 6), 1 -> 2 (cost -4)
+// - BFS (unweighted): returns 0 -> 2 (1 hop, ignoring cost 5 vs 2 = WRONG!).
+// - Dijkstra (greedy min-heap): pops node 2 with dist = 5 FIRST, locks it final, skips 0 -> 1 -> 2 = 6 + (-4) = 2!
+// - Bellman-Ford: relaxes all edges V-1 = 2 times, updating dist[2] from 5 -> 2 on pass 2 (plus pass 3 detects neg cycles).
+```
 
 ### 1. Core Concept and Analogy
 > 🚗 **GPS routing:** always expand the *closest unexplored intersection first*. Once an intersection is the closest remaining, no later route can be shorter (because roads have non-negative length) — so its distance is final.
@@ -4949,6 +5615,32 @@ flowchart LR
 
 ## 8.1 Disjoint Set Union (Union-Find)
 
+### 0. The Evolutionary Journey: From $O(V + E)$ Connectivity Queries to $O(\alpha(N))$ DSU
+Suppose edges arrive dynamically one by one (`union(u, v)`) interleaved with connectivity checks (`connected(u, v)`):
+
+```mermaid
+flowchart LR
+    GDFS["1. Repeated BFS / DFS per Query: O(V + E) each"] -->|"Bottleneck: Re-traverses entire component on every query"| QF["2. Quick-Find (id[] array): O(1) find, O(N) union"]
+    QF -->|"Bottleneck: Rewrites O(N) IDs on merge"| QU["3. Quick-Union (parent tree): Lazy merge"]
+    QU -->|"Bottleneck: Skewed chain depth O(N)"| UR["4. Union by Rank/Size: Bounded height O(log N)"]
+    UR -->|"Bonus: Flatten lookup paths on read"| DSU["5. Path Compression + Rank DSU: O(alpha(N)) approx O(1) Amortized"]
+```
+
+| Implementation | `connected(u,v)` / `find(x)` | `union(u, v)` | Space | Key Bottleneck / Breakthrough |
+|---|---|---|---|---|
+| **BFS / DFS per Query** | $O(V + E)$ | $O(1)$ (append edge) | $O(V + E)$ | Completely recomputes connectivity graph each time |
+| **Quick-Find (`compId[x]`)** | **$O(1)$** | $O(N)$ (scan whole array) | $O(N)$ | Updating component IDs for $N$ unions costs $\Theta(N^2)$ |
+| **Quick-Union (naive tree)** | $O(N)$ worst | $O(N)$ worst | $O(N)$ | Trees degenerate into linked lists of depth $N$ |
+| **Union by Rank / Size only** | $O(\log N)$ | $O(\log N)$ | $O(N)$ | Smaller tree under larger caps height $\le \log_2 N$ (needed for **Rollback DSU**) |
+| **Rank + Path Compression** | **$O(\alpha(N)) \le 4$** | **$O(\alpha(N)) \le 4$** | **$O(N)$** (`int[]`) | Flattens every traversed node directly to root; near-constant time for any $N \le 10^{80}$ |
+
+```java
+// Code Evolution: Quick-Find (O(N) per union) -> Path-Compressed Rank DSU (O(alpha(N)) ~ O(1))
+// Quick-Find union(u, v): int oldId = id[u], newId = id[v];
+//                         for (int i = 0; i < n; i++) if (id[i] == oldId) id[i] = newId; // O(N) scan EVERY merge!
+// DSU Path Compression:   return parent[x] == x ? x : (parent[x] = find(parent[x]));     // rewires tree to flat star!
+```
+
 ### 1. Core Concept and Analogy
 > 🤝 **Friend groups at a party:** every group has one *leader*. "Are A and B in the same group?" → compare leaders. "Merge A's group with B's" → make one leader report to the other.
 
@@ -5138,6 +5830,11 @@ public class UnionFindProblems {
 
 ## 8.2 Minimum Spanning Tree - Kruskal vs Prim
 
+> [!info] Evolutionary Leap: Choosing Between Edge-Centric Kruskal & Vertex-Centric Prim
+> - **Predecessor / Brute Force:** Enumerating spanning trees is exponential ($N^{N-2}$ via Cayley's formula).
+> - **Kruskal's Bottleneck on Dense Graphs:** If the graph is complete ($E = \binom{V}{2} \approx V^2$, e.g., connecting $1000$ 2D points), generating and sorting $\approx 5 \times 10^5$ edges takes $O(V^2 \log V)$ time & memory.
+> - **Evolution to Dense Prim ($O(V^2)$):** Maintains a `minDist[V]` array without even storing an explicit edge list or heap, dropping space to $O(V)$ and time to $O(V^2)$. Use **Kruskal** for sparse/given edge lists (`int[][] edges`); use **Prim** ($O(E \log V)$ or dense $O(V^2)$) for adjacency graphs/complete metric graphs.
+
 ### 1. Core Concept and Analogy
 > 🌉 **Connecting islands with the cheapest bridges:** you want every island reachable, using total bridge cost as small as possible, with **no redundant loops**. An MST on V vertices has exactly **V − 1** edges.
 
@@ -5276,6 +5973,11 @@ Kruskal **O(E log E)** time, O(V) space (excluding edges); Prim **O(E log V)**; 
 ---
 
 ## 8.3 Strongly Connected Components - Tarjan and Kosaraju
+
+> [!info] Evolutionary Leap: Two-Pass Transpose (Kosaraju) → Single-Pass Low-Link (Tarjan)
+> - **Naive Baseline:** Checking `reach(u, v) && reach(v, u)` per pair costs $O(V(V + E))$ (cubic in dense graphs).
+> - **Kosaraju ($O(V+E)$):** Proved mutual reachability equals reverse-postorder DFS + transposed graph $G^T$, **but requires building an inverted adjacency list ($2\times$ edge RAM) and running two full traversals**.
+> - **Tarjan ($O(V+E)$ single-pass):** Tracks DFS discovery time `disc[u]` and earliest back-edge ancestor `low[u]` on one active recursion stack, finding SCCs in **one cache-friendly traversal with zero graph transpose** (and directly generalizes to undirected **Bridges & Articulation Points**!).
 
 ### 1. Core Concept and Analogy
 > 🏙️ **One-way city streets:** an SCC is a neighbourhood where you can drive from *any* intersection to *any other* and back. Collapse every neighbourhood into a single super-node and the map becomes a **DAG**.
@@ -5435,6 +6137,13 @@ Both **O(V+E)** time, **O(V)** space. Recursion depth up to V → for V ~ 10⁵ 
 
 ## 8.4 Floyd-Warshall - All-Pairs Shortest Path
 
+> [!info] Evolutionary Comparison: All-Pairs Shortest Path ($V \times$ Dijkstra vs. Floyd-Warshall vs. $V \times$ Bellman-Ford)
+> | Approach | Time Complexity | Negative Weights? | Dense vs. Sparse Winner |
+> |---|---|---|---|
+> | **$V \times$ Dijkstra** | $O(V(V + E)\log V)$ | **No** | Best for **sparse positive graphs** ($V \le 5000, E \approx V$) |
+> | **Floyd-Warshall (DP over $k$)** | $O(V^3)$ | **Yes** (detects neg cycles via `dist[i][i] < 0`) | **Winner for dense graphs or $V \le 400$** (tiny constant factor, simple 3 nested loops, contiguous `int[][]`) |
+> | **$V \times$ Bellman-Ford** | $O(V^2 E)$ | Yes | Strictly worse than Floyd-Warshall whenever $E \ge V$ ($O(V^2 E) \ge O(V^3)$) |
+
 ### 1. Core Concept and Analogy
 > ✈️ **Airline hubs:** can the trip `i → j` be shortened by routing through hub `k`? Try every city as a possible layover, one at a time. After considering hubs `0..k`, `dist[i][j]` is the best path using only those hubs as intermediates.
 
@@ -5517,6 +6226,10 @@ Time **O(V³)**, Space **O(V²)**. When graph is sparse and non-negative: **V ×
 ---
 
 ## 8.5 Eulerian Paths and Circuits
+
+### 0. The Evolutionary Journey: Naive Backtracking DFS ($O(E^2)$ / Stuck Bridges) → Hierholzer ($O(E)$ Postorder)
+- **Why Naive Greedy DFS Fails (`JFK -> KUL`, `JFK -> NRT -> JFK`):** If DFS visits lexicographically smallest `"JFK" -> "KUL"` first, `"KUL"` is a dead end before traversing the `"JFK <-> NRT"` cycle — leaving unused tickets! Checking whether removing an edge disconnects remaining edges (**Fleury's Algorithm**) takes $O(E \cdot (V+E)) = O(E^2)$ bridge checks.
+- **Hierholzer's Breakthrough ($O(E)$):** Keep walking unused edges blindly. Whenever a vertex hits a dead end, it **must** be the final suffix remaining after all cycles from earlier vertices finish — so prepend it in **postorder (`route.addFirst(u)`)**, automatically splicing intermediate cycles cleanly in one pass!
 
 ### 1. Core Concept and Analogy
 > 🚶 **The mailman who walks every street exactly once:** an *Eulerian path* uses every **edge** exactly once (contrast: *Hamiltonian* path visits every **vertex** once — NP-hard).
@@ -5619,6 +6332,20 @@ public class Eulerian {
 > The **choose → explore → un-choose** template • Subsets, Permutations, Combinations (with duplicates) • Pruning & memoization • N-Queens, Sudoku, Word Break II
 
 ## 9.1 The Backtracking Template
+
+### 0. The Evolutionary Journey: From Brute Force Enumeration to Pruned Search & DP
+```mermaid
+flowchart LR
+    NL["Fixed Nested Loops: Hardcodes depth K"] -->|"Bottleneck: Depth varies dynamically (subsets/N-Queens)"| BF["Naive Recursion: Generates full leaves, filters at end"]
+    BF -->|"Bottleneck: Wastes time exploring dead prefixes (col conflict at row 2)"| BT["Backtracking: Prunes invalid partial branches at step k"]
+    BT -->|"Overlapping identical (idx, remainingState)?"| BTM["Backtracking + Memoization / Bitmask DP"]
+```
+
+| Strategy | When Invalid State Is Pruned | Explores Duplicate Substates? | Classic Use Case |
+|---|---|---|---|
+| **Naive Enumeration** | Only at leaf (`depth == N`) | Yes | Small $N \le 8$ without pruning constraints |
+| **Backtracking (`choose -> explore -> unchoose`)** | **Immediately at constraint violation** | Yes (assumes tree paths differ) | Permutations, N-Queens, Sudoku, Combinations |
+| **Backtracking + Memo / Bitmask DP** | Immediately + cached on `(idx, state)` | **No** (caches overlapping states) | Word Break II ($O(N^2)$ substrings), Partition $K$ Equal Subsets |
 
 ### 1. Core Concept and Analogy
 > 🧩 **Solving a maze with chalk:** at each junction pick a path, mark it, explore; if you hit a dead end, erase the mark and try the next option. Backtracking = **DFS over the decision tree** of a problem, abandoning (pruning) partial solutions that cannot succeed.
@@ -5893,6 +6620,19 @@ flowchart TB
 
 ## 9.2 State-Space Pruning and Memoization - N-Queens, Sudoku, Word Break II
 
+### 0. The Evolutionary Journey: Pruning Exponential Search & Caching Overlapping Suffixes
+| Problem | Unpruned / Uncached Bottleneck | Evolutionary Optimization | Practical Speedup |
+|---|---|---|---|
+| **N-Queens** | Place all $N$ queens freely, validate board at leaf ($O(N^N \cdot N^2)$) | Row-by-row placement + $O(1)$ `cols/d1/d2` boolean arrays (or 3 bitmasks!) | Cuts $N=10$ from $10^{10}$ states down to $\sim 3.5 \times 10^4$ branches |
+| **Sudoku** | Fixed row-major scan tries cells with 9 options first | **MRV Heuristic:** pick empty cell with *fewest* valid candidates + 9-bit masks | Collapses deep constraint branching near-instantly |
+| **Word Break II** | Pure backtracking on `"aaaa...a"` re-explores suffix `s[idx..]` for every prefix split ($O(2^N)$) | Cache `memo.put(startIdx, resultList)` (**Backtracking + Memoization / Top-Down DP**) | Eliminates duplicate suffix subtrees across identical indices |
+
+```java
+// Why Word Break II (LC 140) needs Memoization on `start`:
+// Input s = "aaaa...a", dict = {"a", "aa", "aaa"}: reaching index 5 via "a|aa|aa" or "aa|a|aa" or "aaa|aa"
+// arrives at the IDENTICAL remaining problem s[5..N]! Caching `memo[5]` collapses redundant recursion trees.
+```
+
 ### 1. Core Concept and Analogy
 > 🧭 **A chess coach who says "stop!" early:** the earlier you reject a doomed branch, the more of the exponential tree you skip. **Memoization** adds a notebook: if you've solved "what can the suffix starting at index 5 become?" before, reuse it.
 
@@ -6089,6 +6829,16 @@ flowchart TB
 
 ## 10.1 DP Foundations - Overlapping Subproblems, Optimal Substructure
 
+### 0. The Evolutionary Journey: Cutting Exponential Trees down to $O(1)$-Space Loops
+Every DP optimization follows the exact same four-stage evolution whenever brute-force recursion keeps solving identical states repeatedly:
+
+```mermaid
+flowchart LR
+    REC["1. Pure Recursion O(2^N) time"] -->|"Bottleneck: Solves identical states exponentially often"| MEM["2. Top-Down Memoization O(N) time / O(N) stack + heap"]
+    MEM -->|"Bottleneck: StackOverflow risk + recursion / Map overhead"| TAB["3. Bottom-Up Tabulation O(N) time / O(N) array"]
+    TAB -->|"Bottleneck: Only reads last 1-2 rows/elements"| OPT["4. Rolling Variable / 1D Row Compression O(1) or O(W) space"]
+```
+
 ### 1. Core Concept and Analogy
 > 📓 **A student with a notebook:** when asked "what's fib(30)?", a naive student recomputes fib(29) and fib(28) from scratch — both of which recompute fib(27)... The smart student writes each answer down the first time and looks it up afterwards.
 
@@ -6207,6 +6957,29 @@ General rule: **time = (#states) × (work per transition)**; **space = #states**
 ---
 
 ## 10.2 1D DP - Climbing Stairs, House Robber, LIS
+
+### 0. Evolutionary Leap Inside 1D DP: Longest Increasing Subsequence (`O(2^N)` → `O(N^2)` → `O(N log N)`)
+Why can LIS break past the classic quadratic DP barrier?
+- **Stage 1 — Pick/Skip Subsets ($O(2^N)$):** Checks every subsequence.
+- **Stage 2 — Standard 1D DP ($O(N^2)$ time, $O(N)$ space):** For each `i`, scans all `j < i` (`dp[i] = 1 + max(dp[j])` where `nums[j] < nums[i]`). **Bottleneck:** Inner loop rescans $O(N)$ previous states per item even when smaller tails already beat larger tails of equal length.
+- **Stage 3 — Patience Sorting + Binary Search ($O(N \log N)$ time, $O(N)$ space):** Store `tails[k]` = the **smallest ending value** among all increasing subsequences of length `k + 1`. Because `tails[]` stays strictly increasing, `Arrays.binarySearch` finds the leftmost slot $\ge \text{nums}[i]$ in **$O(\log N)$**, replacing $O(N)$ scanning! *(Caution: `tails[]` holds the correct length, NOT the actual sequence — to reconstruct elements, retain `parent[]` indices).*
+
+```java
+// LIS Evolution Side-by-Side:
+// 1. Standard DP O(N^2):
+//    for (int i = 0; i < n; i++) for (int j = 0; j < i; j++) if (a[j] < a[i]) dp[i] = Math.max(dp[i], dp[j] + 1);
+// 2. Patience Sorting Binary Search O(N log N): replace inner `j` loop with binary search over sorted `tails[]`!
+int lengthOfLISBinarySearch(int[] nums) {
+    int[] tails = new int[nums.length]; int size = 0;
+    for (int x : nums) {
+        int lo = 0, hi = size;
+        while (lo < hi) { int m = (lo + hi) >>> 1; if (tails[m] < x) lo = m + 1; else hi = m; }
+        tails[lo] = x;
+        if (lo == size) size++;
+    }
+    return size;
+}
+```
 
 ### 1. Core Concept and Analogy
 > 🪜 **Counting ways up a staircase / robbing a street:** your best at step `i` depends only on a couple of previous steps — a *chain* of decisions.
@@ -6414,6 +7187,13 @@ public class OneDimDP {
 
 ## 10.3 2D DP and Grids - Unique Paths, Minimum Path Sum
 
+### 0. The Evolutionary Journey: From $O(2^{R+C})$ Recursion to $O(R \cdot C)$ Table & $O(C)$ Rolling Row
+| Stage | Approach | Time | Space | Bottleneck / Breakthrough |
+|---|---|---|---|---|
+| **1. Brute Recursion** | Branch `(r+1, c)` and `(r, c+1)` from `(0,0)` | $O(2^{R+C})$ | $O(R + C)$ | Visits shared cell `(2, 2)` via multiple paths (`DDRR`, `DRDR`, `RRDD`...) |
+| **2. Memo / 2D Tabulation** | Store `dp[r][c]` for each `(r, c)` once | $O(R \cdot C)$ | $O(R \cdot C)$ | Eliminates duplicate visits, **but keeps all $R$ past rows in RAM** |
+| **3. 1D Rolling Row** | Reuse 1D `dp[C]`: old `dp[c]` = top, new `dp[c-1]` = left | **$O(R \cdot C)$** | **$O(\min(R, C))$** | Cuts memory by factor $R$ (`dp[c] += dp[c-1]`) while boosting L1 cache hits! |
+
 ### 1. Core Concept and Analogy
 > 🏙️ **Manhattan taxi:** to reach an intersection you must have come from the one above or the one to the left. So the number of ways / cheapest cost to reach `(r,c)` is built from those two neighbours.
 
@@ -6566,6 +7346,13 @@ public class GridDP {
 ---
 
 ## 10.4 Knapsack Patterns - 0 1, Unbounded, Subset Sum
+
+### 0. The Evolutionary Journey: $O(2^N)$ Subsets → $O(N \cdot W)$ 2D DP → Why 1D Loop Direction Changes Everything
+| Stage | Time | Space | Key Insight |
+|---|---|---|---|
+| **1. Backtracking Pick/Skip** | $O(2^N)$ | $O(N)$ | Recomputes identical remaining `(idx, remWeight)` states repeatedly |
+| **2. 2D Table `dp[i][w]`** | $O(N \cdot W)$ | $O(N \cdot W)$ | Caches every `(itemIdx, weight)` state explicitly |
+| **3. 1D Rolling Array `dp[w]`** | $O(N \cdot W)$ | **$O(W)$** | **Loop direction = item reuse!** `w = W..wt` (backward) reads **previous item's** `dp[w - wt]` → **0/1 Knapsack**; `w = wt..W` (forward) reads **updated current-item** `dp[w - wt]` → **Unbounded Knapsack**! |
 
 ### 1. Core Concept and Analogy
 > 🎒 **Packing a backpack with limited capacity:** each item has a *weight* and a *value*. For every item you decide: **take it** or **leave it** (0/1), or take as many copies as you like (unbounded).
@@ -6800,6 +7587,13 @@ flowchart LR
 
 ## 11.1 DP on Strings - LCS, Edit Distance, Longest Palindromic Subsequence
 
+### 0. The Evolutionary Journey: From $O(3^{M+N})$ Branching Recursion to $O(\min(M,N))$ Space DP
+| Stage (Edit Distance / LCS) | Time | Space | Bottleneck / Breakthrough |
+|---|---|---|---|
+| **1. Brute Recursion** | $O(3^{M+N})$ | $O(M+N)$ stack | Branches 3 ways (`ins/del/rep`) on mismatch; explodes at $M=15$ |
+| **2. 2D DP Table `dp[M+1][N+1]`** | **$O(M \cdot N)$** | $O(M \cdot N)$ | Each `(i, j)` suffix aligned once |
+| **3. 1D Rolling Row + `prevDiag`** | **$O(M \cdot N)$** | **$O(\min(M,N))$** | Row `i` reads only `dp[j]` (top), `dp[j-1]` (left), and 1 scalar `prevDiag` (`dp[i-1][j-1]`) |
+
 ### 1. Core Concept and Analogy
 > 📝 **Comparing two drafts of an essay:** align them character by character. At each pair of positions, either they match (move both forward) or you must delete/insert/replace to reconcile. The 2D table `dp[i][j]` records the best result for the first `i` chars of A and first `j` chars of B.
 
@@ -7018,6 +7812,18 @@ flowchart TB
 
 ## 11.2 DP on Trees - Max Path Sum and House Robber III
 
+### 0. The Evolutionary Journey: Exponential Grandchildren Re-Calls $\to$ `HashMap` $\to$ Postorder `int[]{rob, skip}`
+```java
+// Stage 1 (Exponential Recursion without Memo): calls rob() on root's grandchildren AND children -> overlaps!
+// Stage 2 (HashMap<TreeNode, Integer> memo): caches each node in O(N) time, O(N) map overhead + hashing.
+// Stage 3 (Tree DP Tuple Return O(N) time, ZERO Map): return {withRoot, withoutRoot} cleanly from postorder!
+int[] robPair(TreeNode root) {
+    if (root == null) return new int[]{0, 0};
+    int[] l = robPair(root.left), r = robPair(root.right);
+    return new int[]{root.val + l[1] + r[1], Math.max(l[0], l[1]) + Math.max(r[0], r[1])};
+}
+```
+
 ### 1. Core Concept and Analogy
 > 🌳 **Reporting up the org chart:** each manager gathers reports from their direct subordinates, decides what to do locally, and **returns a small summary** to their own boss. Tree DP = **post-order DFS that returns multiple states per node**.
 
@@ -7141,6 +7947,11 @@ All **O(n)** time, **O(h)** space.
 ---
 
 ## 11.3 Interval DP - Matrix Chain Multiplication Pattern
+
+### 0. The Evolutionary Journey: From $O(N!)$ Orderings to $O(N^3)$ "Burst LAST" Decoupling
+- **Why Naive Backtracking ($O(N!)$) Explodes:** Trying every permutation of $N=300$ balloon pops tries $300!$ states.
+- **Why Splitting on FIRST Action Fails DP:** If balloon `k` bursts *first*, `nums[k-1]` and `nums[k+1]` become adjacent — the left `[i..k-1]` and right `[k+1..j]` intervals stop being independent!
+- **Last-Action Breakthrough ($O(N^3)$):** Fixing `k` as the **LAST** balloon in `(i, j)` means `nums[i]` and `nums[j]` are GUARANTEED to be its neighbors when it pops, decomposing `[i..j]` cleanly into independent intervals `[i..k]` and `[k..j]` across $O(N^2)$ states $\times$ $O(N)$ split candidates!
 
 ### 1. Core Concept and Analogy
 > 🎈 **Popping balloons / splitting a rope:** the cost of handling a segment `[i, j]` depends on **where you make the final (or first) split `k`**. Solve all small segments first, then combine them into bigger ones.
@@ -7304,6 +8115,20 @@ public class IntervalDP {
 ---
 
 ## 11.4 Bitmask DP - Subsets as Integers
+
+### 0. The Evolutionary Journey: Compressing Subset State from $O(N!)$ to `int` Bitmask
+| Representation for Visited Subset | Time / Transition Cost | Cache Key Cost | Max Feasible $N$ |
+|---|---|---|---|
+| **Naive Path DFS / Permutations** | $O(N!)$ (re-explores identical suffixes) | Recursion stack | $N \le 10$ |
+| **`Set<Integer>` + `Map<Set, Integer>`** | $O(2^N \cdot N)$ transitions, **huge constant** | Allocates `HashSet` + boxed `Integer`s per state! | $N \le 14$ |
+| **`boolean[]` + `Arrays.toString()` key** | $O(2^N \cdot N^2)$ | Allocates strings + hashing on every call | $N \le 15$ |
+| **32-bit `int` Bitmask `dp[mask][last]`** | **$O(2^N \cdot N)$** (1-cycle bitwise OR transition) | **Zero GC!** Direct primitive array lookup | **$N \le 20\text{--}22$** |
+
+```java
+// Transition comparison for Subset TSP:
+// Naive:   visited.add(nxt); ans = ...; visited.remove(nxt); // Set hashing + boxing on EVERY transition!
+// Bitmask: if ((mask & (1 << nxt)) == 0) dp[mask | (1 << nxt)][nxt] = Math.min(...); // 1 array lookup!
+```
 
 ### 1. Core Concept and Analogy
 > 💡 **A row of light switches = a subset.** An `n`-bit integer encodes which of `n` items are "on" (visited/used/assigned). DP over these masks lets you solve *"best ordering / assignment of ≤ 20 things"* in `O(2ⁿ·n)` instead of `O(n!)`.
@@ -7529,6 +8354,16 @@ Limits: n ≤ 20–22 in 1 s (memory ~ 2ⁿ ints). For n up to ~40, consider **m
 
 ## 12.1 Binary Search - Templates and Variants
 
+### 0. The Evolutionary Journey: Linear Scan → Index Binary Search → Binary Search on Answer
+```mermaid
+flowchart LR
+    LS["Linear Search O(N)"] -->|"Sorted input array"| IBS["Index Binary Search O(log N)"]
+    IBS -->|"Generalized to ANY monotone F..F..T..T predicate"| BSA["Binary Search on Answer Space O(N log(hi - lo))"]
+```
+- **Stage 1 (`O(N)` Linear Scan):** Checks every candidate sequentially without exploiting order.
+- **Stage 2 (`O(log N)` Index Binary Search):** Halves a concrete sorted array (`lowerBound` / `upperBound` / rotated sorted array).
+- **Stage 3 (`O(N log(Range))` Binary Search on Answer):** Even when **no sorted array exists in the input** (e.g., Koko Eating Bananas, Split Array Largest Sum), the **output answer space** `[minAns, maxAns]` is monotone (`isFeasible(x)` transitions monotonically `false -> true`), letting Binary Search binary-search the *answer* while a greedy linear helper checks feasibility!
+
 ### 1. Core Concept and Analogy
 > 📖 **Finding a word in a dictionary:** open the middle; if your word comes earlier, discard the right half, else the left. Each step halves the search space → `log₂ n` steps (a billion items need ≈ 30 steps).
 
@@ -7695,6 +8530,10 @@ public class BinarySearchPatterns {
 ---
 
 ## 12.2 Binary Search on Answer
+
+### 0. The Evolutionary Journey: Linear Answer Search $O(N \cdot R)$ vs. Monotonic Binary Probe $O(N \log R)$
+- **Naive Guess Scan ($O(N \cdot R)$):** Testing `for (int cap = maxWeight; cap <= totalWeight; cap++) if (canShip(cap)) return cap;` works for tiny weights ($R \le 10^3$), **but fails completely when capacities reach $10^9$** ($10^5 \times 10^9 = 10^{14}$ operations).
+- **Binary Search Leap ($O(N \log R)$):** Because `canShip(x)` stays monotonically `false, false, ..., true, true`, replacing the linear sweep over `[lo, hi]` with Binary Search drops $10^9$ guesses down to **$\le 30$ calls** of the linear feasibility checker!
 
 ### 1. Core Concept and Analogy
 > 🚢 **"What's the smallest ship capacity that moves all packages in D days?"** You can't compute it directly, but you *can* test any guess: "Does capacity 20 work?" (a greedy simulation). Feasibility is **monotone** (if 20 works, 21 works) → binary search the capacity itself.
@@ -7864,6 +8703,17 @@ flowchart LR
 ---
 
 ## 12.3 Sorting Internals and Quickselect
+
+### 0. The Evolutionary Journey: Breaking Past $O(N^2)$ and Escaping the $\Omega(N \log N)$ Wall
+```mermaid
+flowchart LR
+    QS["Quadratic Sorts: Insertion / Selection O(N^2)"] -->|"Bottleneck: Swaps/compares adjacent pairs only"| CS["Comparison Sorts: MergeSort / Dual-Pivot QuickSort / TimSort O(N log N)"]
+    CS -->|"Mathematical Proof: Comparison decision tree >= log2(N!) = Omega(N log N)"| NCS["Non-Comparison Sorts: Counting / Radix O(N + K) on bounded keys"]
+    CS -->|"Only need Kth element instead of full sort?"| QSEL["Quickselect: 1-sided partition O(N) expected"]
+```
+- **Why Insertion Sort still matters inside TimSort & Dual-Pivot QuickSort:** Despite $\Theta(N^2)$ asymptotics, Insertion Sort executes tight branch-predicted inner loops on contiguous L1 cache and runs in **$O(N)$ on nearly sorted inputs**, beating $O(N \log N)$ overhead for tiny subarrays ($N \le 32\text{--}44$).
+- **Why Comparison Sorts Hit $\Omega(N \log N)$:** Every pairwise comparison yields 1 bit of information to distinguish $N!$ permutations, requiring at least $\log_2(N!) \approx N \log_2 N$ comparisons. Only by inspecting digit/value structure (**Counting / Radix / Bucket Sort**) or solving for only one side (**Quickselect**) can you achieve $O(N)$.
+- **Why JDK Split `Arrays.sort` into Two Engines:** Primitive arrays (`int[]`) cannot distinguish equal integers visually, so stability isn't needed → **Dual-Pivot Quicksort** sorts in-place (`O(1)` aux space), switches to **Insertion Sort** below $N < 44$ for branchless L1 cache speed, and falls back to **HeapSort** if recursion depth grows unhealthy (preventing adversarial $O(N^2)$). Object arrays (`T[]`) *need* stability for multi-key sorts → **TimSort** merges natural ascending/descending runs, achieving **$O(N)$** on nearly sorted real-world data!
 
 ### 1. Core Concept and Analogy
 > 🗂️ **Sorting a deck of cards:** *Insertion* (pick up one by one, slot into place), *Merge* (split the pile, sort halves, interleave), *Quick* (pick a pivot card, everything smaller left, larger right, recurse).
@@ -8313,3 +9163,14 @@ flowchart TD
 ---
 
 *End of guide. Suggested next additions if you want to extend the vault:* **Advanced Topics** (Sparse Table, Sqrt Decomposition, Mo's Algorithm, KMP/Z-algorithm, Manacher, Aho–Corasick, Sweep Line, Reservoir Sampling, Randomized algorithms) and **Design Patterns for Interviews** (LFU, Rate Limiter, Twitter Feed, Autocomplete System).
+
+---
+
+## Appendix - Time Complexity Visual Graph (Increasing Order)
+
+[[#0.1 Big-O Cheat Table|⬆ Jump to Big-O Cheat Table]] • [[#13.2 Complexity and Memory Reference|⬆ Jump to Complexity Reference]]
+
+![Asymptotic Time Complexity Growth Hierarchy (Increasing Order)](assets/big_o_time_complexity_chart.png)
+
+**Increasing Time Complexity Order (Fastest $\to$ Slowest):**
+`O(1)` (Constant) `<` `O(log n)` (Logarithmic) `<` `O(n)` (Linear) `<` `O(n log n)` (Linearithmic) `<` `O(n²)` (Quadratic) `<` `O(n³)` (Cubic) `<` `O(2ⁿ)` (Exponential) `<` `O(n!)` (Factorial)
