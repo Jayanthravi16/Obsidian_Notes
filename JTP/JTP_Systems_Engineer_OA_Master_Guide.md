@@ -10,7 +10,7 @@ status: complete
 # JTP Systems Engineer OA — Complete Mastery Guide (Zero to Production)
 
 > [!abstract] Built Specifically for Your Profile (1766 LeetCode + Weak Infra/CN/OS/Linux)
-> Your coding baseline (**1766 rating**) already clears JTP's DSA bar (`Easy–Medium`). Where strong coders lose marks in JTP OAs (`iMocha` & `GAIT 2.0`) is **Computer Networks, IPv4 Subnetting, OS Numericals, Linux CLI/Containers, Cloud/Virtualization, and Security trivia**. This single self-contained guide builds every weak area **from absolute zero** through **solved numericals, tradeoffs, alternatives, and 80 timed practice questions with full solutions**.
+> Your coding baseline (**1766 rating**) already clears JTP's DSA bar (`Easy–Medium`). Where strong coders lose marks in JTP OAs (`iMocha` & `GAIT 2.0`) is **Computer Networks, IPv4 Subnetting, OS Numericals, Linux CLI/Containers, Cloud/Virtualization, and Security trivia**. This single self-contained guide builds every weak area **from absolute zero** through **solved numericals, tradeoffs, alternatives, and 100 timed practice questions with full solutions**.
 
 ## Master Navigation Dashboard (Subject-Wise & Topic-Wise)
 
@@ -22,11 +22,11 @@ status: complete
 | **4**  | **Security, Crypto & OWASP Top 10**              | CIA & Zero Trust, AES vs. RSA/ECC vs. SHA/bcrypt, Collisions, TLS 1.2 vs 1.3, Firewalls/WAF/IDS/IPS, Cookies/JWT/OAuth, OWASP                        | [[#Chapter 4 - Network & Application Security, Cryptography & OWASP Top 10\|Ch 4]], [[#4.2 Cryptography: Symmetric vs. Asymmetric vs. Hashing\|Crypto]], [[#4.5 OWASP Top 10 Vulnerabilities, Payloads & Defenses\|OWASP]]                                                                                             |
 | **5**  | **Operating Systems (+ Numericals)**             | Kernel/syscalls, Process vs. Thread, IPC, Scheduling + Gantt Numericals, Mutex/Semaphore, Deadlocks + Banker's Numerical, Paging/TLB/Replacement     | [[#Chapter 5 - Operating Systems Internals & Numerical Mastery\|Ch 5]], [[#5.3 CPU Scheduling Algorithms & Solved Numericals\|Scheduling]], [[#5.4 Synchronization, Deadlocks & Banker's Algorithm Numerical\|Banker's]], [[#5.5 Memory Management, Paging, TLB EAT & Page Replacement Numericals\|TLB & Paging]]      |
 | **6**  | **Linux Internals & CLI Mastery**                | FHS directories, Inodes/Links, `chmod`/`umask`/SUID, `vi` (`:s/dog/cat/g`), `grep/sed/awk`, Signals/`ss`/`lsof`, `namespaces`/`cgroups`/`seccomp`    | [[#Chapter 6 - Linux Internals, Shell CLI & Container Primitives\|Ch 6]], [[#6.3 Must-Know CLI Tools, `vi` Substitution & Shell One-Liners\|vi & CLI]], [[#6.4 Linux Container Primitives (`namespaces`, `cgroups`, `seccomp`)\|Containers]]                                                                           |
-| **7**  | **Cloud, Virtualization, DevOps & Infra Design** | Infra System Design, Hypervisors (Type 1 vs 2), Thin vs. Thick, Docker/K8s/OpenShift, **AWS & Azure from Scratch**, Multi-Cloud Matrix, Git | [[#Chapter 7 - Cloud, Virtualization, DevOps & Systems Architecture\|Ch 7]], [[#7.4A Cloud Computing & AWS From Absolute Scratch\|AWS Scratch]], [[#7.4B Microsoft Azure From Absolute Scratch\|Azure Scratch]], [[#7.4 Multi-Cloud Service Matrix (AWS vs. Azure vs. GCP)\|Cloud Matrix]], [[#7.5 Git, CI/CD & Deployment Strategies\|Git & CI/CD]] |
+| **7**  | **Cloud, Virtualization, DevOps & Infra Design** | Infra System Design, Hypervisors (Type 1 vs 2), Thin vs. Thick, Docker/K8s/OpenShift, **AWS & Azure from Scratch**, 16-Service Matrix & Scenario Playbook, Git | [[#Chapter 7 - Cloud, Virtualization, DevOps & Systems Architecture\|Ch 7]], [[#7.4A Cloud Computing & AWS From Absolute Scratch\|AWS Scratch]], [[#7.4B Microsoft Azure From Absolute Scratch\|Azure Scratch]], [[#7.4 Multi-Cloud Service Matrix (AWS vs. Azure vs. GCP)\|Cloud Matrix]], [[#7.4C Scenario-to-Service Decision Matrix (Which Service Solves What & Exact Why)\|Scenario Matrix]], [[#7.5 Git, CI/CD & Deployment Strategies\|Git & CI/CD]] |
 | **8**  | **Databases (SQL & NoSQL)**                      | ACID/WAL, Isolation Levels & Anomalies, 1NF–BCNF vs. Denormalization, B+Trees, Clustered vs. Non-Clustered, SQL Order, MySQL vs. PG vs. MongoDB, CAP | [[#Chapter 8 - Databases Internals (SQL, Indexing, Isolation & NoSQL/CAP)\|Ch 8]], [[#8.3 Indexing Deep Dive: B+Tree, Clustered vs. Non-Clustered\|Indexes]]                                                                                                                                                           |
 | **9**  | **AI/ML, OOPs, Web & DSA Playbook**              | Bias-Variance, L1/L2, Metrics/EER, Core ML/DL, MQTT/SLAM, OOPs/SOLID/Patterns, REST vs. GraphQL vs. SOAP, iMocha DSA Execution Checklist             | [[#Chapter 9 - AI/ML, OOPs, Web Backend & iMocha Coding Playbook\|Ch 9]]                                                                                                                                                                                                                                               |
-| **10** | **Unsolved 80-Question Practice Bank**           | 15 Subnetting Numericals + 10 OS Numericals + 55 JTP GAIT-Style Mixed MCQs (incl. 10 AWS & Azure Cloud)                                              | [[#Chapter 10 - Comprehensive Timed Practice Bank (80 Questions)\|Practice Bank (80 Qs)]]                                                                                                                                                                                                                              |
-| **11** | **Complete Answer Key & Worked Solutions**       | Quick Answer Grid + full step-by-step calculations & trap alerts for Q1–Q80                                                                          | [[#Chapter 11 - Complete Answer Key & Step-by-Step Worked Solutions\|Solutions (Q1–Q80)]]                                                                                                                                                                                                                              |
+| **10** | **Unsolved 100-Question Practice Bank**          | 15 Subnetting Numericals + 10 OS Numericals + 75 JTP GAIT-Style Mixed MCQs (incl. 30 AWS/Azure Scenario & Equivalence MCQs)                          | [[#Chapter 10 - Comprehensive Timed Practice Bank (100 Questions)\|Practice Bank (100 Qs)]]                                                                                                                                                                                                                            |
+| **11** | **Complete Answer Key & Worked Solutions**       | Quick Answer Grid + full step-by-step calculations, service reasoning & trap alerts for Q1–Q100                                                      | [[#Chapter 11 - Complete Answer Key & Step-by-Step Worked Solutions\|Solutions (Q1–Q100)]]                                                                                                                                                                                                                            |
 
 ---
 
@@ -69,14 +69,14 @@ status: complete
 
 Imagine mailing a physical letter to a friend inside a giant apartment building:
 
-| Networking Concept | Physical Mail Analogy | Technical Definition & Exact Role |
-|---|---|---|
-| **NIC (Network Interface Card)** | **The mail slot + sorting clerk on your door** | Physical or virtual hardware (`eth0`, `wlan0`, `veth`) operating at **Layer 1 + Layer 2**: converts RAM packets into Ethernet/Wi-Fi **Frames** (`CRC-32` check + MAC filtering) and copies bytes via **DMA** into kernel memory rings. |
-| **MAC Address** (`48-bit` Hex, e.g., `A4:B1:C2:00:11:22`) | **Your face / physical apartment door badge** | Permanent hardware **Layer 2** identifier burned into a NIC (`24-bit OUI vendor + 24-bit serial`). Used ONLY on the **local LAN/Wi-Fi hop** (rewritten at every router hop!). |
-| **IP Address** (`32-bit` IPv4, e.g., `192.168.1.5`) | **City + Street Mailing Address** | Logical **Layer 3** network address split into **Network ID + Host ID**, routing packets across multiple hops. |
-| **Default Gateway** | **Your neighborhood post office** | The local router IP (`e.g., 192.168.1.1`) where your laptop sends any packet meant for *outside* its own subnet. |
-| **Port Number** (`16-bit`, `0–65535`) | **Apartment / Mailbox # inside the building** | **Layer 4** TCP/UDP header field telling the OS Kernel *which running application* receives the packet (`80` web, `22` SSH, `5432` DB). |
-| **Socket & 5-Tuple** | **Full Mail Routing Label** | **`(IP : Port)`** = Endpoint; **`(Proto, Client IP:Port, Server IP:Port)`** = unique session key letting one machine run thousands of connections on 1 IP. |
+| Networking Concept                                        | Physical Mail Analogy                          | Technical Definition & Exact Role                                                                                                                                                                                                      |
+| --------------------------------------------------------- | ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **NIC (Network Interface Card)**                          | **The mail slot + sorting clerk on your door** | Physical or virtual hardware (`eth0`, `wlan0`, `veth`) operating at **Layer 1 + Layer 2**: converts RAM packets into Ethernet/Wi-Fi **Frames** (`CRC-32` check + MAC filtering) and copies bytes via **DMA** into kernel memory rings. |
+| **MAC Address** (`48-bit` Hex, e.g., `A4:B1:C2:00:11:22`) | **Your face / physical apartment door badge**  | Permanent hardware **Layer 2** identifier burned into a NIC (`24-bit OUI vendor + 24-bit serial`). Used ONLY on the **local LAN/Wi-Fi hop** (rewritten at every router hop!).                                                          |
+| **IP Address** (`32-bit` IPv4, e.g., `192.168.1.5`)       | **City + Street Mailing Address**              | Logical **Layer 3** network address split into **Network ID + Host ID**, routing packets across multiple hops.                                                                                                                         |
+| **Default Gateway**                                       | **Your neighborhood post office**              | The local router IP (`e.g., 192.168.1.1`) where your laptop sends any packet meant for *outside* its own subnet.                                                                                                                       |
+| **Port Number** (`16-bit`, `0–65535`)                     | **Apartment / Mailbox # inside the building**  | **Layer 4** TCP/UDP header field telling the OS Kernel *which running application* receives the packet (`80` web, `22` SSH, `5432` DB).                                                                                                |
+| **Socket & 5-Tuple**                                      | **Full Mail Routing Label**                    | **`(IP : Port)`** = Endpoint; **`(Proto, Client IP:Port, Server IP:Port)`** = unique session key letting one machine run thousands of connections on 1 IP.                                                                             |
 
 ### What Is a NIC (Network Interface Card) & How Does It Work?
 Before any OS packet touches a cable or Wi-Fi radio, it passes through the **NIC** (dedicated chip on your motherboard/PCIe card, or software-emulated virtual NIC in VMs/Docker):
@@ -278,6 +278,35 @@ flowchart LR
 | **`CNAME`** | Alias mapping **domain name $\to$ another domain name** | Cannot coexist with other records at root/apex (`example.com`)! |
 | **`MX`** | Mail Exchange servers for receiving email | Priority integer: **lower number = higher priority!** |
 | **`NS` / `PTR` / `TXT`** | Authoritative NameServer / Reverse IP $\to$ Host lookup / SPF-DKIM verification text | `PTR` powers reverse DNS checks against spam! |
+
+### What Is a TLD (Top-Level Domain) & How the DNS Hierarchy Works?
+When reading any domain name like **`mail.google.com.`**, DNS hierarchy reads **from right to left**:
+
+```mermaid
+flowchart TB
+    RT["0. Root Zone (.) - 13 Logical Clusters Worldwide"] --> COM[".com (gTLD)"]
+    RT --> IN[".in (ccTLD)"]
+    RT --> EDU[".edu (sTLD)"]
+    COM --> GOOG["google.com (SLD - Second-Level Domain)"]
+    GOOG --> MAIL["mail.google.com (Subdomain)"]
+```
+
+1. **Root (`.`):** The invisible trailing dot at the top of the tree (`13` logical root server IP clusters `A`–`M` anycast worldwide). The Root server knows *only* where to find each TLD server.
+2. **TLD (Top-Level Domain):** The rightmost label after the final dot (`.com`, `.in`, `.org`, `.edu`).
+   - **What the TLD Server Does:** Maintained by a **Registry** (e.g., Verisign runs `.com`; NIXI runs `.in`), the TLD server does **NOT** store the website IP of `google.com`. Instead, it stores the **Authoritative `NS` Referral** (`"Ask ns1.google.com"`) plus **Glue Records** (the IP of `ns1.google.com` itself to prevent circular lookups!).
+   - **Registry vs. Registrar:** The **Registry** operates the master TLD database (`.com` = Verisign); a **Registrar** (GoDaddy, Cloudflare, AWS Route 53) is the retail storefront where you buy `myapp.com`.
+3. **SLD (Second-Level Domain):** The human-chosen brand left of the TLD (`google` in `google.com`). Note some ccTLDs enforce third-level domains (`ac.in`, `co.uk`).
+4. **Subdomain:** Optional prefix labels routing to distinct services (`mail.google.com`, `api.myapp.com`).
+
+| TLD Category | Full Name | Examples | Exact Use & Exam Note |
+|---|---|---|---|
+| **`gTLD`** | **Generic TLD** | `.com`, `.org`, `.net`, `.io`, `.ai`, `.dev` | Open commercial/tech extensions (note `.dev` enforces HTTPS via HSTS preload!) |
+| **`ccTLD`** | **Country-Code TLD** | `.in` (India), `.jp` (Japan), `.uk`, `.de` | Always **2 letters** reserved per country/territory (ISO 3166) |
+| **`sTLD`** | **Sponsored / Restricted TLD** | `.edu`, `.gov`, `.mil` | Requires verified institutional/government eligibility |
+| **Infrastructure** | **ARPA (`Address and Routing Parameter Area`)** | `.in-addr.arpa`, `.ip6.arpa` | Powers **Reverse DNS (`PTR` lookups)** turning an IP back into a hostname (`46.190.250.142.in-addr.arpa`) |
+
+> [!tip] Systems Design Trap: Why You Can't Put a `CNAME` at the Zone Apex (`example.com`)
+> DNS RFC forbids a `CNAME` at the bare root/apex domain (`example.com`, as opposed to `www.example.com`) because the apex **must** also hold `NS` and `SOA` records, and a `CNAME` cannot coexist with other records! That's why cloud DNS providers (**Route 53 `Alias`**, **Cloudflare CNAME Flattening**) invent virtual non-RFC **Alias records** to map `example.com` directly to an AWS ALB or CloudFront distribution!
 
 ### HTTP Methods & Essential Status Codes
 
@@ -1084,21 +1113,61 @@ flowchart LR
 
 ## 7.4 Multi-Cloud Service Matrix (AWS vs. Azure vs. GCP)
 
-Memorize exact cross-cloud equivalents — JTP tests all three!
+Memorize this exact 16-service equivalence table — JTP frequently asks *"What is the Azure equivalent of AWS X?"* or *"Which service matches this 1-line role?"*:
 
-| Category | **AWS** | **Microsoft Azure** | **Google Cloud (GCP)** |
+| Category | **AWS** | **Microsoft Azure** | **Google Cloud (GCP)** | 1-Line Service Role |
+|---|---|---|---|---|
+| **Virtual Machines (`IaaS`)** | **EC2** | **Azure VMs** | Compute Engine | Rentable Linux/Windows virtual servers |
+| **Serverless Functions (`FaaS`)** | **Lambda** | **Azure Functions** | Cloud Functions / Run | Run event-driven functions without managing servers |
+| **Managed Web Apps (`PaaS`)** | **Elastic Beanstalk / App Runner** | **Azure App Service** | App Engine / Cloud Run | Deploy web APIs/apps without managing OS patching |
+| **Managed Kubernetes** | **EKS** | **AKS** | **GKE** | Managed Kubernetes control plane |
+| **Object Storage** | **S3** | **Azure Blob Storage** | Cloud Storage (`GCS`) | Store unstructured files (images, logs, backups, static sites) |
+| **Block Disk Storage** | **EBS** | **Managed Disks** | Persistent Disk | Virtual SSD/HDD attached directly to 1 VM |
+| **Managed File Storage (`NFS/SMB`)** | **EFS** | **Azure Files** | Filestore | Shared network filesystem mounted by many VMs concurrently |
+| **Managed Relational SQL** | **RDS / Aurora** | **Azure SQL Database** | **Cloud SQL** / Spanner | Managed SQL engines (PostgreSQL, MySQL, SQL Server) |
+| **Managed NoSQL** | **DynamoDB** | **Cosmos DB** | Firestore / Bigtable | Low-latency distributed Key-Value / Document DB |
+| **Virtual Network** | **VPC** | **VNet** | VPC | Isolated private cloud network with subnets & routes |
+| **Load Balancer** | **ELB (`ALB` / `NLB`)** | **Azure Load Balancer / App Gateway** | Cloud Load Balancing | Distributes incoming L4/L7 traffic across servers |
+| **DNS** | **Route 53** | **Azure DNS** | Cloud DNS | Domain resolution & health-checked traffic routing |
+| **CDN (Edge Caching)** | **CloudFront** | **Azure Front Door / CDN** | Cloud CDN | Caches static media at edge locations worldwide |
+| **Identity & Access** | **IAM** | **Microsoft Entra ID** *(Azure AD)* | Cloud IAM | Users, roles, policies, groups, and SSO |
+| **Secrets & Encryption (`KMS`)** | **AWS KMS / Secrets Manager** | **Azure Key Vault** *(exact JTP MCQ!)* | **Cloud KMS** / Secret Mgr | Stores encryption keys, API secrets, and TLS certs |
+| **Monitoring & Logs** | **CloudWatch** | **Azure Monitor** | Cloud Monitoring | Collects CPU/RAM metrics, logs, and triggers alarms |
+| **Infrastructure as Code (`IaC`)** | **CloudFormation / AWS CDK** | **ARM Templates / Bicep** | Deployment Manager | Declaratively provision infrastructure from code (**Terraform** works across all!) |
+
+### Crucial Architectural Contrasts Frequently Tested Alongside the Matrix
+- **Multi-AZ vs. Multi-Region:**
+  - **Multi-AZ (Same Region, e.g., `ap-south-1a` + `ap-south-1b`):** Protects against **single data-center power/fire failure** $\implies$ **High Availability (`HA`)** with `< 2 ms` synchronous DB standby replication!
+  - **Multi-Region (e.g., `Mumbai` + `Singapore`):** Protects against **entire city/region outage** & lowers latency for international users $\implies$ **Disaster Recovery (`DR`)** + global performance!
+- **Vertical Scaling (`Scale Up`) vs. Horizontal Scaling (`Scale Out`):**
+  - **Vertical (`Scale Up`):** Upgrade 1 VM from `4 GB` to `64 GB` RAM (simple, zero code changes, **hits physical ceiling & requires brief downtime**).
+  - **Horizontal (`Scale Out`):** Run `2 -> 20` stateless VMs behind a Load Balancer using **Auto Scaling / Azure VMSS** (unlimited elasticity + fault tolerance!).
+
+---
+
+## 7.4C Scenario-to-Service Decision Matrix (Which Service Solves What & Exact Why)
+
+> [!quote] How to Crush Scenario MCQs in 10 Seconds
+> Match the **constraint keyword** in the question stem to its exact service — and know **why** close lookalikes fail!
+
+| Real-World Production Scenario | Pick This Service (`AWS / Azure`) | Exact Reason Why It Wins | Why Common Distractors Fail |
 |---|---|---|---|
-| **Virtual Machines (IaaS)** | **EC2** | Virtual Machines | Compute Engine |
-| **Serverless Functions** | **Lambda** | Azure Functions | Cloud Functions / Cloud Run |
-| **Object Storage** | **S3** | **Azure Blob Storage** | Cloud Storage (GCS) |
-| **Block Disk Storage** | **EBS** | Managed Disks | Persistent Disk |
-| **Managed Relational SQL** | **RDS / Aurora** | Azure SQL Database | **Cloud SQL** / Spanner |
-| **Managed NoSQL** | **DynamoDB** | Cosmos DB | Firestore / Bigtable |
-| **Virtual Networking** | **VPC** | **VNet** | VPC |
-| **Managed Kubernetes** | EKS | **AKS** | **GKE** |
-| **Key Management / Secrets (KMS)** | **AWS KMS** / Secrets Manager | **Azure Key Vault** *(exact JTP MCQ!)* | **Cloud KMS** |
-| **IAM & DNS** | IAM / **Route 53** | Entra ID (Azure AD) / Azure DNS | Cloud IAM / Cloud DNS |
-| **IaC (Infrastructure as Code)** | **CloudFormation / AWS CDK** | **ARM / Bicep** | Cloud Deployment Manager |
+| **1. Deploy a REST API quickly; team shouldn't patch Linux OS or configure Nginx manually** | **Elastic Beanstalk / App Runner** (`Azure App Service`) | Managed **PaaS** handles OS patching, TLS, auto-scaling, and runtime automatically | **EC2 / Azure VM** (`IaaS`) forces manual OS patching; **S3/Blob** only hosts static client-side files! |
+| **2. Resize user avatar thumbnails for `800 ms` right after S3/Blob upload (`0` traffic overnight)** | **AWS Lambda** (`Azure Functions`) | **Serverless FaaS** scales to zero (`$0` idle!) and runs triggered event code effortlessly | **EC2** wastes money idling all night; **Beanstalk** keeps an HTTP server running constantly |
+| **3. Heavy ML model training / ETL batch script taking `3 hours` per run** | **EC2 Spot / AWS Batch / ECS Fargate** (`Azure Batch / VMSS`) | Handles arbitrarily long jobs; **Spot** cuts compute cost up to 90% if checkpointed | **AWS Lambda FAILS** because max invocation timeout is strictly **15 minutes**! |
+| **4. Serve `2 TB` of `4K` product videos/CSS fast to users across Europe, Asia & US** | **CloudFront** (`Azure Front Door / CDN`) + **S3 / Blob** | Caches static assets at global **Edge Locations** (`< 20 ms`), offloading origin bandwidth | **Route 53** only resolves DNS names (doesn't cache video bytes!); **EBS** attaches to 1 single VM |
+| **5. Store `50 TB` of regulatory audit logs for 7 years (`< 1` read/year, lowest cost)** | **S3 Glacier Deep Archive** (`Azure Blob Archive`) | Lowest GB/month storage price in cloud (`~USD 1/TB/mo`); compliance archival ready | **S3 Standard / Hot** costs ~20× more for rarely touched cold data; **EBS** costs much more |
+| **6. Attach a low-latency boot disk (`/dev/xvda`) & Postgres data volume to 1 VM** | **Amazon EBS** (`Azure Managed Disks`) | High-IOPS **Block Storage** mounted directly like an NVMe drive inside 1 AZ | **S3 / Blob** uses HTTP REST APIs (cannot boot an OS directly!); **EFS** adds unnecessary NFS latency |
+| **7. 40 web servers across 3 AZs must read/write shared uploaded PDFs at `/mnt/pdfs`** | **Amazon EFS** (`Azure Files`) | Managed **Multi-AZ Shared File System (`NFS/SMB`)** supporting concurrent POSIX mounts | **EBS** normally attaches to 1 single AZ/instance; **S3** is not a native POSIX filesystem |
+| **8. Bank ledger needing strict ACID transactions, foreign keys & complex SQL JOINs** | **Amazon RDS / Aurora** (`Azure SQL Database`) | Fully managed **Relational SQL** enforcing ACID durability & automatic backups | **DynamoDB / Cosmos DB** lack complex ad-hoc relational JOINs; **S3** isn't a transactional DB |
+| **9. Global e-commerce shopping cart needing `< 10 ms` KV lookups across continents** | **DynamoDB Global Tables** (`Azure Cosmos DB`) | Managed **NoSQL** delivering single-digit ms latency at millions of RPS without JOIN bottlenecks | **RDS** struggles scaling multi-region active-active writes; **EBS** is raw disk storage |
+| **10. Route `/api/*` to backend pods and `/admin/*` to admin pods over HTTPS** | **Application Load Balancer (`ALB`)** (`Azure App Gateway`) | Operates at **Layer 7 (HTTP/HTTPS)** inspecting URL paths, hosts, headers & terminating TLS | **NLB** operates at Layer 4 TCP/IP (fast, **cannot read HTTP URL paths `/api`!**) |
+| **11. Ultra-low-latency TCP/UDP game server needing millions of packets/sec + Static IP** | **Network Load Balancer (`NLB`)** (`Azure Load Balancer`) | Operates at **Layer 4** forwarding raw packets near wire-speed preserving client source IP | **ALB** terminates HTTP/L7 (adds L7 parsing latency & doesn't handle raw UDP) |
+| **12. Explicitly `DENY` incoming traffic from one malicious attacker IP `203.0.113.55`** | **AWS Network ACL (`NACL`)** / WAF (`Azure NSG` Deny rule) | **AWS NACLs** evaluate explicit **Allow AND Deny** rules at subnet boundary (`WAF` blocks L7 HTTP) | **AWS Security Groups CANNOT write `Deny` rules** — they support **Allow-only**! |
+| **13. EC2 app needs DB password & S3 access without putting secrets in Git or `.env`** | **IAM Role** + **Secrets Manager** (`Managed Identity` + `Azure Key Vault`) | Issues auto-rotated temporary tokens & decrypts runtime secrets cleanly | **IAM User Static Keys** leak easily in code; storing secrets plaintext violates security |
+| **14. Alert DevOps engineer via Slack/Email when EC2 CPU exceeds `85%` for 5 minutes** | **Amazon CloudWatch** (`Azure Monitor`) | Collects VM/app metrics, central logs, and fires **Alarms** to SNS/Webhooks | **CloudTrail** audits *who called what API* (governance), not live CPU utilization metrics! |
+| **15. Allow Private Subnet DB instances to fetch `apt` security patches safely** | **NAT Gateway** (in Public Subnet) | Lets private instances open **outbound** connections while blocking all inbound internet scans | **Internet Gateway (`IGW`)** exposes inbound route if combined with Public IPs; **VPN** links to on-prem |
+| **16. Replicate identical VPC + Subnets + EC2 + RDS environments cleanly across Dev/Stage/Prod** | **Terraform** / **CloudFormation / AWS CDK** (`ARM / Bicep`) | **Declarative IaC** versions infrastructure as code, preventing manual click-ops drift | Manual Console clicking causes undocumented configuration drift; **Docker** packages apps, not VPCs |
 
 > [!tip] Terraform vs. CloudFormation vs. Ansible
 > - **Terraform (HashiCorp):** **Cloud-agnostic, declarative** (`HCL`) provisioning tracking infrastructure via **`terraform.tfstate`** (`plan` $\to$ `apply`). Tradeoff: State file locking/drift management needed!
@@ -1244,14 +1313,14 @@ $$\mathbf{FROM \to JOIN \to WHERE \to GROUP\ BY \to HAVING \to SELECT \to DISTIN
 
 ---
 
-# Chapter 10 - Comprehensive Timed Practice Bank (80 Questions)
+# Chapter 10 - Comprehensive Timed Practice Bank (100 Questions)
 
 [[#Master Navigation Dashboard (Subject-Wise & Topic-Wise)|⬆ Back to Dashboard]] • [[#Chapter 11 - Complete Answer Key & Step-by-Step Worked Solutions|Jump to Answer Key]]
 
 > [!tip] Recommended Simulation Split
 > - **Set A (Q1–Q15 — Subnetting/IP Numericals):** Solve without a calculator in **20 minutes** using the Magic Number trick.
 > - **Set B (Q16–Q25 — OS Numericals):** Solve in **15 minutes**.
-> - **Set C (Q26–Q80 — 55 GAIT/iMocha Speed MCQs):** Set a **20-minute timer** (`~22 sec/Q`) to drill real JTP GAIT 2.0 pacing!
+> - **Set C (Q26–Q100 — 75 GAIT/iMocha Speed MCQs):** Set a **28-minute timer** (`~22 sec/Q`) to drill real JTP GAIT 2.0 pacing!
 
 ---
 
@@ -1419,7 +1488,7 @@ Where does the router forward a packet destined for **`192.168.10.135`**?
 
 ---
 
-## Set C: JTP GAIT 2.0 / iMocha Mixed Domain MCQs (Q26–Q80)
+## Set C: JTP GAIT 2.0 / iMocha Mixed Domain MCQs (Q26–Q100)
 
 **Q26.** In **`vi`**, which command replaces **ALL occurrences** of `dog` with `cat` on the **current line**?
 - A) `:s/dog/cat/`
@@ -1751,13 +1820,133 @@ Where does the router forward a packet destined for **`192.168.10.135`**?
 - C) Azure Blob & Azure Files
 - D) Azure Functions & Traffic Manager
 
+**Q81.** A cloud engineer must track live EC2 CPU spikes, centralize application error logs, and automatically trigger an alert if CPU stays above 85% for 5 minutes. Which **AWS** service and its **Azure equivalent** solve this?
+- A) AWS KMS and Azure Key Vault
+- B) AWS Route 53 and Azure DNS
+- C) Amazon CloudWatch and Azure Monitor
+- D) AWS CloudFormation and ARM Templates
+
+**Q82.** Which AWS managed PaaS service is the closest direct counterpart to **Azure App Service** for deploying Node/Python/Java web APIs rapidly without patching Linux OS packages manually?
+- A) Amazon EBS
+- B) AWS Elastic Beanstalk / App Runner
+- C) Amazon VPC
+- D) AWS CloudTrail
+
+**Q83.** Users in Tokyo, London, and New York complain that loading `4 MB` product showcase images from your single Mumbai S3 bucket takes over `900 ms`. Which pair of services (**AWS / Azure**) caches static media at edge POPs worldwide for low latency?
+- A) Amazon CloudFront and Azure Front Door / CDN
+- B) Amazon Route 53 and Azure DNS
+- C) Amazon EFS and Azure Files
+- D) AWS NAT Gateway and Azure Bastion
+
+**Q84.** What is the direct Microsoft Azure equivalent of **AWS KMS / Secrets Manager** used to securely store encryption keys, database credentials, and TLS certificates?
+- A) Azure Blob Storage
+- B) Microsoft Entra ID
+- C) Azure Key Vault
+- D) Azure Resource Manager (ARM)
+
+**Q85.** A security incident requires adding an explicit **`DENY` rule** at the VPC subnet boundary to block all packets from suspicious CIDR `203.0.113.0/24`. Why does an **AWS Network ACL (`NACL`)** handle this whereas an AWS Security Group cannot?
+- A) NACLs operate at Layer 7 HTTP bodies
+- B) AWS Security Groups evaluate Allow rules only, whereas NACLs support both explicit Allow and Deny rules (statelessly) at the subnet level
+- C) Security Groups only filter UDP traffic
+- D) NACLs replace IAM Users
+
+**Q86.** A banking platform must survive a **single data-center fire/power outage** inside Mumbai (`High Availability`), AND an airline platform must survive a **complete city/region internet blackout** across all of Mumbai (`Disaster Recovery`). Which deployment architectures satisfy them respectively?
+- A) Multi-Region for fire protection; Single-AZ for blackout protection
+- B) Single-AZ with Vertical Scaling for both
+- C) Multi-AZ for single data-center High Availability; Multi-Region for full-region Disaster Recovery
+- D) S3 Glacier and Azure Blob Hot Tier
+
+**Q87.** Your web application sees sudden `10×` traffic spikes every Friday evening and needs **zero-downtime elastic growth** without hitting the hardware RAM ceiling of a single machine. Which scaling approach should you configure?
+- A) Vertical Scaling (Scale Up to a single massive VM manually)
+- B) Horizontal Scaling (Scale Out by adding stateless VMs/containers automatically behind a Load Balancer via Auto Scaling / Azure VMSS)
+- C) Moving the OS onto Thick Provisioning disks only
+- D) Switching DNS TTL to 7 days
+
+**Q88.** You want ONE public entry point to route HTTPS requests starting with `/api/*` to a Node.js target group and `/videos/*` to a Python media target group. Which Load Balancer layer & service (**AWS / Azure**) is required?
+- A) Layer-7 ALB (AWS Application Load Balancer) / Azure Application Gateway
+- B) Layer-4 NLB (AWS Network Load Balancer) / Azure Load Balancer
+- C) AWS NAT Gateway
+- D) Route 53 Resolver
+
+**Q89.** Which option correctly maps Microsoft Azure's **Identity/SSO service** and **Cloud DNS service** to their **AWS** counterparts?
+- A) Entra ID -> CloudWatch; Azure DNS -> CloudFront
+- B) Entra ID -> VPC; Azure DNS -> NAT Gateway
+- C) Entra ID -> KMS; Azure DNS -> Elastic Beanstalk
+- D) Entra ID -> AWS IAM; Azure DNS -> Amazon Route 53
+
+**Q90.** Fintech compliance mandates keeping `80 TB` of archived transaction logs for **7 years** at the **lowest monthly storage cost**; retrieval happens at most once a year and taking 6–12 hours to restore is acceptable. Which tier pair fits best?
+- A) AWS S3 Standard / Azure Blob Hot
+- B) AWS S3 Glacier Deep Archive / Azure Blob Archive
+- C) Amazon EBS gp3 / Azure Managed Disks
+- D) Amazon RDS Multi-AZ / Azure SQL
+
+**Q91.** An app generates PDF receipts only when users finish checkout (`~600 ms` execution, erratic spikes from `0` calls at night to `5,000` concurrent bursts at noon). Which compute pair (**AWS / Azure**) prevents paying for idle servers at night?
+- A) Dedicated On-Demand EC2 / Azure Dedicated Host
+- B) AWS Lambda / Azure Functions (Serverless FaaS)
+- C) Amazon RDS / Azure SQL
+- D) EKS Control Plane only
+
+**Q92.** A global multiplayer mobile game needs `< 10 ms` low-latency key-value reads/writes for player inventories replicated across US, EU, and Asia without rigid SQL schemas. Which NoSQL pair (**AWS / Azure**) fits best?
+- A) Amazon S3 / Azure Blob
+- B) Amazon RDS / Azure SQL Database
+- C) Amazon DynamoDB / Azure Cosmos DB
+- D) Amazon EBS / Azure Files
+
+**Q93.** You are launching a Linux database VM and need a fast, low-latency persistent **virtual hard drive** formatted as `/dev/nvme1n1` (`ext4`) attached directly to that single VM. Which storage pair fits?
+- A) Amazon EBS / Azure Managed Disks
+- B) Amazon S3 / Azure Blob Storage
+- C) Amazon CloudFront / Azure CDN
+- D) Amazon Glacier / Azure Archive
+
+**Q94.** A DevOps team writes declarative templates so their entire VPC, Subnets, Load Balancers, and Databases are version-controlled in Git (`cloud-native IaC`). Which AWS vs. Azure pair are their native IaC tools?
+- A) CloudWatch / Azure Monitor
+- B) CloudFormation (or AWS CDK) / ARM Templates (or Bicep)
+- C) Route 53 / Azure Bastion
+- D) KMS / Key Vault
+
+**Q95.** Your company is migrating **45 containerized microservices** that require custom pod autoscaling, rolling deployments, service-mesh sidecars, and zero vendor lock-in onto Kubernetes orchestration in the cloud. Which managed services fit (**AWS / Azure / GCP**)?
+- A) Lambda / Azure Functions / Cloud Functions
+- B) S3 / Blob / GCS
+- C) Amazon EKS / Azure AKS / Google GKE
+- D) IAM / Entra ID / Cloud IAM
+
+**Q96.** A teammate asks: *"Since we already use Amazon CloudFront (CDN), can we delete Amazon Route 53 (DNS)?"* What is the accurate technical reason why **Route 53 is still needed**?
+- A) CloudFront caches and serves HTTP edge content, whereas Route 53 provides authoritative **DNS name resolution** mapping `example.com` to CloudFront/ALB endpoints!
+- B) Route 53 encrypts EBS volumes at rest
+- C) CloudFront only caches SQL transactions inside RDS
+- D) Route 53 replaces Kubernetes `kube-proxy`
+
+**Q97.** A data engineer deploys a **2-hour heavy video transcoding & ML training pipeline** onto **AWS Lambda**, and it crashes mid-run every single time. Why, and what should replace it?
+- A) Lambda lacks Python support; switch to S3 Glacier
+- B) Lambda cannot read S3 buckets; switch to CloudFront
+- C) AWS Lambda has a hard **15-minute maximum execution timeout**; move long batch jobs to **EC2 Spot / AWS Batch / ECS Fargate**
+- D) Lambda runs exclusively inside Private Subnets with no memory
+
+**Q98.** Which AWS and Azure pair is explicitly designed for **ACID-compliant relational schemas, foreign-key integrity, and complex multi-table SQL JOINs** with automated backups and patching?
+- A) DynamoDB / Cosmos DB
+- B) Amazon RDS (or Aurora) / Azure SQL Database
+- C) CloudFront / Azure CDN
+- D) EBS / Managed Disks
+
+**Q99.** A startup subscribes to **Microsoft 365** for employee email and **Salesforce** for CRM (`browser-based apps configured by admins`). Under Cloud Service Models, which tier is this?
+- A) IaaS — customer patches the underlying Ubuntu kernel
+- B) PaaS — customer compiles custom binaries on VMs
+- C) SaaS (Software as a Service) — provider manages infrastructure, runtime, AND application code
+- D) FaaS — customer triggers raw stateless event lambdas only
+
+**Q100.** A low-latency financial trading engine routes **millions of raw TCP/UDP packets per second** directly to backend matching nodes while preserving exact client source IPs and avoiding HTTP termination overhead. Which Load Balancer fits best?
+- A) AWS Network Load Balancer (NLB) / Azure Load Balancer (Layer 4)
+- B) AWS Application Load Balancer (ALB) / Azure App Gateway (Layer 7)
+- C) AWS Elastic Beanstalk
+- D) Amazon Route 53 CDN
+
 ---
 
 # Chapter 11 - Complete Answer Key & Step-by-Step Worked Solutions
 
-[[#Master Navigation Dashboard (Subject-Wise & Topic-Wise)|⬆ Back to Dashboard]] • [[#Chapter 10 - Comprehensive Timed Practice Bank (80 Questions)|⬆ Back to Practice Questions]]
+[[#Master Navigation Dashboard (Subject-Wise & Topic-Wise)|⬆ Back to Dashboard]] • [[#Chapter 10 - Comprehensive Timed Practice Bank (100 Questions)|⬆ Back to Practice Questions]]
 
-## 11.1 Quick Answer Grid (Q1–Q80)
+## 11.1 Quick Answer Grid (Q1–Q100)
 
 | Q# | Ans | Q# | Ans | Q# | Ans | Q# | Ans | Q# | Ans |
 |---|---|---|---|---|---|---|---|---|---|
@@ -1777,6 +1966,10 @@ Where does the router forward a packet destined for **`192.168.10.135`**?
 | **Q66** | **B** | **Q67** | **B** | **Q68** | **B** | **Q69** | **B** | **Q70** | **A** |
 | **Q71** | **C** | **Q72** | **B** | **Q73** | **B** | **Q74** | **C** | **Q75** | **C** |
 | **Q76** | **B** | **Q77** | **A** | **Q78** | **B** | **Q79** | **A** | **Q80** | **B** |
+| **Q81** | **C** | **Q82** | **B** | **Q83** | **A** | **Q84** | **C** | **Q85** | **B** |
+| **Q86** | **C** | **Q87** | **B** | **Q88** | **A** | **Q89** | **D** | **Q90** | **B** |
+| **Q91** | **B** | **Q92** | **C** | **Q93** | **A** | **Q94** | **B** | **Q95** | **C** |
+| **Q96** | **A** | **Q97** | **C** | **Q98** | **B** | **Q99** | **C** | **Q100** | **A** |
 
 ---
 
@@ -1897,3 +2090,23 @@ Where does the router forward a packet destined for **`192.168.10.135`**?
 - **Q78 → B (`Resource Group`):** Every Azure resource sits inside a Resource Group acting as its lifecycle/deployment boundary.
 - **Q79 → A:** Azure **NSGs** are **stateful** firewalls with priority rules; AWS **NACLs** are **stateless** subnet firewalls (AWS **Security Groups** are stateful).
 - **Q80 → B:** **Azure Key Vault** manages keys/secrets safely accessed via Managed Identity; **Azure Bastion** provides TLS SSH/RDP in-browser without assigning VMs Public IPs.
+- **Q81 → C (`CloudWatch` / `Azure Monitor`):** Both track live infrastructure/app metrics (`CPU`, `RAM`), ingest logs, and trigger alarm notifications. (`CloudTrail` logs API audit calls, not CPU.)
+- **Q82 → B (`Elastic Beanstalk / App Runner`):** PaaS deployment layer matching `Azure App Service` (you push code; provider handles runtime/OS patching & scaling).
+- **Q83 → A (`CloudFront` / `Azure Front Door & CDN`):** Caches static media near end-users across global Edge POPs (`Route 53` only maps domain names to IPs; it doesn't cache files!).
+- **Q84 → C (`Azure Key Vault`):** Azure's unified secrets, encryption keys, and TLS certificate vault matching `AWS KMS / Secrets Manager`.
+- **Q85 → B (`AWS NACL`):** Security Groups ONLY support `Allow` rules (implicit deny of anything else, so you cannot add an explicit single-IP block rule inside an SG!). Subnet-level **NACLs** support both explicit `Allow` and `Deny` rules.
+- **Q86 → C (`Multi-AZ` vs. `Multi-Region`):** `Multi-AZ` spans separate physical data centers inside 1 Region (`HA` against single building/power faults); `Multi-Region` replicates across distant cities/countries (`DR` against regional blackouts).
+- **Q87 → B (`Horizontal Scaling / Scale Out`):** Adding nodes behind an L4/L7 Load Balancer via Auto Scaling / Azure VMSS removes single-server CPU/RAM limits and enables zero-downtime resilience.
+- **Q88 → A (`ALB` / `Azure Application Gateway`):** Inspects Layer-7 HTTP URL paths (`/api/*`, `/videos/*`), host headers, and cookies (`NLB` operates at Layer-4 TCP/UDP only and ignores HTTP URLs!).
+- **Q89 → D (`IAM` & `Route 53`):** `Microsoft Entra ID` manages cloud identities/SSO (`AWS IAM`); `Azure DNS` maps domains (`Amazon Route 53`).
+- **Q90 → B (`S3 Glacier Deep Archive` / `Azure Blob Archive`):** Lowest-cost cold compliance tier when multi-hour restore times are acceptable (up to ~90% cheaper storage than Standard/Hot).
+- **Q91 → B (`AWS Lambda` / `Azure Functions`):** Serverless FaaS bills strictly per invocation millisecond and scales down to `$0` overnight when idle.
+- **Q92 → C (`DynamoDB` / `Cosmos DB`):** Globally distributed low-latency managed NoSQL stores built for `< 10 ms` KV/document access at scale.
+- **Q93 → A (`EBS` / `Azure Managed Disks`):** Block storage attaches to a VM as a formatted virtual hard drive (`/dev/...`); `S3/Blob` is HTTP object storage, not a block OS drive.
+- **Q94 → B (`CloudFormation/CDK` / `ARM/Bicep`):** Native declarative IaC tools for AWS and Azure (`Terraform` works across both!).
+- **Q95 → C (`EKS / AKS / GKE`):** Fully managed Kubernetes control planes supporting portable containers, rolling deployments, service meshes, and custom scheduling.
+- **Q96 → A:** `Route 53` handles **DNS resolution** (`domain -> IP/CNAME`), whereas `CloudFront` caches and accelerates HTTP payloads globally — both work together!
+- **Q97 → C (`15-min timeout`):** AWS Lambda hard-terminates any invocation exceeding 15 minutes; long batch/ML training belongs on **EC2 Spot / AWS Batch / ECS Fargate**.
+- **Q98 → B (`RDS/Aurora` / `Azure SQL`):** Managed Relational SQL databases enforce strict ACID constraints, foreign keys, and multi-table JOINs.
+- **Q99 → C (`SaaS`):** Microsoft 365 & Salesforce deliver complete browser-ready software where the vendor owns servers, OS, and code.
+- **Q100 → A (`NLB` / `Azure Load Balancer`):** Layer-4 forwarding handles millions of TCP/UDP packets/sec with minimal latency while preserving source IPs.

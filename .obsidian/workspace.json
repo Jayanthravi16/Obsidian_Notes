@@ -56,7 +56,7 @@
               "type": "markdown",
               "state": {
                 "file": "JTP/JTP_Systems_Engineer_OA_Master_Guide.md",
-                "mode": "source",
+                "mode": "preview",
                 "source": false
               },
               "icon": "lucide-file",
@@ -126,7 +126,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 238.87814331054688
+    "width": 238.87814331054688,
+    "collapsed": true
   },
   "right": {
     "id": "e8675a332b222eee",
@@ -240,7 +241,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 200
+    "width": 200,
+    "collapsed": true
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -255,8 +257,8 @@
   },
   "active": "7dfd9ed512bae4b9",
   "lastOpenFiles": [
-    "Aptitude/PnC_Probability_DI_EndTerm_Master_Guide.md",
     "JTP/JTP_Systems_Engineer_OA_Master_Guide.md",
+    "Aptitude/PnC_Probability_DI_EndTerm_Master_Guide.md",
     "JTP",
     "DSA/DSA_Java_Mastery_Guide.md",
     "AIML/Classical_ML_Master_Guide.md",
