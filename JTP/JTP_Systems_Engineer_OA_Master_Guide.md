@@ -10,23 +10,23 @@ status: complete
 # JTP Systems Engineer OA — Complete Mastery Guide (Zero to Production)
 
 > [!abstract] Built Specifically for Your Profile (1766 LeetCode + Weak Infra/CN/OS/Linux)
-> Your coding baseline (**1766 rating**) already clears JTP's DSA bar (`Easy–Medium`). Where strong coders lose marks in JTP OAs (`iMocha` & `GAIT 2.0`) is **Computer Networks, IPv4 Subnetting, OS Numericals, Linux CLI/Containers, Cloud/Virtualization, and Security trivia**. This single self-contained guide builds every weak area **from absolute zero** through **solved numericals, tradeoffs, alternatives, and 100 timed practice questions with full solutions**.
+> Your coding baseline (**1766 rating**) already clears JTP's DSA bar (`Easy–Medium`). Where strong coders lose marks in JTP OAs (`iMocha` & `GAIT 2.0`) is **Computer Networks, IPv4 Subnetting, OS Numericals, Linux CLI/Containers, Cloud/Virtualization, and Security trivia**. This single self-contained guide builds every weak area **from absolute zero** through **solved numericals, tradeoffs, alternatives, and 115 timed practice questions with full solutions**.
 
 ## Master Navigation Dashboard (Subject-Wise & Topic-Wise)
 
 | Ch     | Subject                                          | Sub-Topics Covered                                                                                                                                   | Direct Jump Links                                                                                                                                                                                                                                                                                                      |
 | ------ | ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **1**  | **JTP OA Strategy & System Design Verdict**      | iMocha vs. GAIT 2.0 formats, Should you study System Design?, 7-Day plan, Test-day execution                                                         | [[#Chapter 1 - JTP OA Strategy, System Design Verdict & 7-Day Blueprint\|Ch 1]], [[#1.2 Should You Learn System Design?\|System Design Verdict]]                                                                                                                                                                       |
-| **2**  | **Computer Networks (Zero to Pro)**              | NIC, Host vs. Client ID, Ports & 5-tuple, OSI vs. TCP/IP, Port Bible, ARP/DHCP, TCP vs. UDP, DNS, HTTP codes, NAT/LB, Cellular Handoff & Wi-Fi Roaming + Numericals | [[#Chapter 2 - Computer Networks (Absolute Scratch to Advanced)\|Ch 2]], [[#2.2 OSI (7 Layers) vs. TCP/IP (4 Layers) & Exact Ports\|Ports]], [[#2.4 Transport Layer: TCP vs. UDP, 3-Way Handshake & Congestion Control\|TCP vs UDP]], [[#2.8 Solved Network Latency, Throughput & BDP Numericals\|Network Numericals]], [[#2.9 Real-World Mobility: Cellular Tower Handoff & Lag-Free Wi-Fi Roaming\|Cell & Wi-Fi Switching]] |
-| **3**  | **IPv4, Subnetting & CIDR Numericals**           | Binary crash course, Classes/Private IPs, Magic Number shortcut, FLSM/VLSM, Supernetting, LPM + **12 Solved Numericals**                             | [[#Chapter 3 - IPv4 Addressing, Subnetting & CIDR Numerical Mastery\|Ch 3]], [[#3.3 The "Magic Number" Shortcut (Solve Any Subnetting MCQ in 20 Seconds)\|Magic Number Method]], [[#3.4 12 Fully Solved Subnetting, VLSM & Supernetting Numericals\|12 Solved Numericals]]                                             |
+| **2**  | **Computer Networks (Zero to Pro)**              | NIC, Host vs. Client ID, Ports & 5-tuple, OSI vs. TCP/IP, Port Bible, ARP/DHCP, TCP vs. UDP, DNS, HTTP codes, NAT/LB, Cellular Handoff, Wi-Fi Roaming & **Hamming Code** | [[#Chapter 2 - Computer Networks (Absolute Scratch to Advanced)\|Ch 2]], [[#2.2 OSI (7 Layers) vs. TCP/IP (4 Layers) & Exact Ports\|Ports]], [[#2.4 Transport Layer: TCP vs. UDP, 3-Way Handshake & Congestion Control\|TCP vs UDP]], [[#2.8 Solved Network Latency, Throughput & BDP Numericals\|Network Numericals]], [[#2.9 Real-World Mobility: Cellular Tower Handoff & Lag-Free Wi-Fi Roaming\|Cell & Wi-Fi Switching]], [[#2.10 Data Link Error Control: Parity, CRC & Hamming Code (With Numericals)\|Hamming Code]] |
+| **3**  | **IPv4, Subnetting & CIDR Numericals**           | Binary crash course, **Exact Mask Formulas**, Magic Number shortcut, FLSM/VLSM, ISP Splits, Overlap, K-th Host + **18 Solved Numericals**              | [[#Chapter 3 - IPv4 Addressing, Subnetting & CIDR Numerical Mastery\|Ch 3]], [[#3.3 The "Magic Number" Shortcut (Solve Any Subnetting MCQ in 20 Seconds)\|Magic Number Method]], [[#3.5 Exact Formulas: How to Calculate the Required Subnet Mask From Scratch\|Mask Formulas]], [[#3.6 Advanced Subnetting, Range Assignment & ISP Splitting Numericals\|Advanced Numericals]] |
 | **4**  | **Security, Crypto & OWASP Top 10**              | CIA & Zero Trust, AES vs. RSA/ECC vs. SHA/bcrypt, Collisions, TLS 1.2 vs 1.3, Firewalls/WAF/IDS/IPS, Cookies/JWT/OAuth, OWASP                        | [[#Chapter 4 - Network & Application Security, Cryptography & OWASP Top 10\|Ch 4]], [[#4.2 Cryptography: Symmetric vs. Asymmetric vs. Hashing\|Crypto]], [[#4.5 OWASP Top 10 Vulnerabilities, Payloads & Defenses\|OWASP]]                                                                                             |
 | **5**  | **Operating Systems (+ Numericals)**             | Kernel/syscalls, Process vs. Thread, IPC, Scheduling + Gantt Numericals, Mutex/Semaphore, Deadlocks + Banker's Numerical, Paging/TLB/Replacement     | [[#Chapter 5 - Operating Systems Internals & Numerical Mastery\|Ch 5]], [[#5.3 CPU Scheduling Algorithms & Solved Numericals\|Scheduling]], [[#5.4 Synchronization, Deadlocks & Banker's Algorithm Numerical\|Banker's]], [[#5.5 Memory Management, Paging, TLB EAT & Page Replacement Numericals\|TLB & Paging]]      |
 | **6**  | **Linux Internals & CLI Mastery**                | FHS directories, Inodes/Links, `chmod`/`umask`/SUID, `vi` (`:s/dog/cat/g`), `grep/sed/awk`, Signals/`ss`/`lsof`, `namespaces`/`cgroups`/`seccomp`    | [[#Chapter 6 - Linux Internals, Shell CLI & Container Primitives\|Ch 6]], [[#6.3 Must-Know CLI Tools, `vi` Substitution & Shell One-Liners\|vi & CLI]], [[#6.4 Linux Container Primitives (`namespaces`, `cgroups`, `seccomp`)\|Containers]]                                                                           |
 | **7**  | **Cloud, Virtualization, DevOps & Infra Design** | Infra System Design, Hypervisors (Type 1 vs 2), Thin vs. Thick, Docker/K8s/OpenShift, **AWS & Azure from Scratch**, 16-Service Matrix & Scenario Playbook, Git | [[#Chapter 7 - Cloud, Virtualization, DevOps & Systems Architecture\|Ch 7]], [[#7.4A Cloud Computing & AWS From Absolute Scratch\|AWS Scratch]], [[#7.4B Microsoft Azure From Absolute Scratch\|Azure Scratch]], [[#7.4 Multi-Cloud Service Matrix (AWS vs. Azure vs. GCP)\|Cloud Matrix]], [[#7.4C Scenario-to-Service Decision Matrix (Which Service Solves What & Exact Why)\|Scenario Matrix]], [[#7.5 Git, CI/CD & Deployment Strategies\|Git & CI/CD]] |
 | **8**  | **Databases (SQL & NoSQL)**                      | ACID/WAL, Isolation Levels & Anomalies, 1NF–BCNF vs. Denormalization, B+Trees, Clustered vs. Non-Clustered, SQL Order, MySQL vs. PG vs. MongoDB, CAP | [[#Chapter 8 - Databases Internals (SQL, Indexing, Isolation & NoSQL/CAP)\|Ch 8]], [[#8.3 Indexing Deep Dive: B+Tree, Clustered vs. Non-Clustered\|Indexes]]                                                                                                                                                           |
 | **9**  | **AI/ML, OOPs, Web & DSA Playbook**              | Bias-Variance, L1/L2, Metrics/EER, Core ML/DL, MQTT/SLAM, OOPs/SOLID/Patterns, REST vs. GraphQL vs. SOAP, iMocha DSA Execution Checklist             | [[#Chapter 9 - AI/ML, OOPs, Web Backend & iMocha Coding Playbook\|Ch 9]]                                                                                                                                                                                                                                               |
-| **10** | **Unsolved 100-Question Practice Bank**          | 15 Subnetting Numericals + 10 OS Numericals + 75 JTP GAIT-Style Mixed MCQs (incl. 30 AWS/Azure Scenario & Equivalence MCQs)                          | [[#Chapter 10 - Comprehensive Timed Practice Bank (100 Questions)\|Practice Bank (100 Qs)]]                                                                                                                                                                                                                            |
-| **11** | **Complete Answer Key & Worked Solutions**       | Quick Answer Grid + full step-by-step calculations, service reasoning & trap alerts for Q1–Q100                                                      | [[#Chapter 11 - Complete Answer Key & Step-by-Step Worked Solutions\|Solutions (Q1–Q100)]]                                                                                                                                                                                                                            |
+| **10** | **Unsolved 115-Question Practice Bank**          | 25 Subnetting/Mask/Hamming Numericals + 10 OS Numericals + 80 JTP GAIT-Style Mixed MCQs (incl. 30 AWS/Azure Cloud)                                   | [[#Chapter 10 - Comprehensive Timed Practice Bank (115 Questions)\|Practice Bank (115 Qs)]]                                                                                                                                                                                                                            |
+| **11** | **Complete Answer Key & Worked Solutions**       | Quick Answer Grid + full step-by-step calculations, service reasoning & trap alerts for Q1–Q115                                                     | [[#Chapter 11 - Complete Answer Key & Step-by-Step Worked Solutions\|Solutions (Q1–Q115)]]                                                                                                                                                                                                                            |
 
 ---
 
@@ -236,7 +236,7 @@ sequenceDiagram
     C->>S: FIN
     S->>C: ACK (Half-close: Server can still finish sending!)
     S->>C: FIN
-    C->>S: ACK -> Client enters TIME_WAIT (2 * MSL)
+    C->>S: ACK (Client enters TIME_WAIT, 2 * MSL)
 ```
 
 > [!warning] Crucial Exam Mechanics inside TCP
@@ -382,15 +382,15 @@ sequenceDiagram
     participant P as Phone (UE)
     participant TA as Source Tower A
     participant TB as Target Tower B
-    participant CORE as Carrier Core (PGW / UPF - Holds Your IP!)
+    participant CORE as Carrier Core (PGW or UPF, Holds Your IP)
     Note over P,CORE: Internet & VoLTE call anchored at CORE (IP NEVER changes across towers!)
     P->>TA: 1. Measurement Report (Tower B RSRP stronger by +3dB)
     TA->>TB: 2. Handover Request over Fiber (X2/Xn) + Reserve Radio Slots
     TB-->>TA: 3. Handover ACK (New timing/radio config ready)
     TA->>P: 4. RRC Reconfiguration ("Switch to Tower B now!")
     Note over TA,TB: 5. Source Tower forwards in-flight buffered packets to Tower B
-    P->>TB: 6. Sync to Tower B (~20-40ms gap; 0ms in 5G DAPS Make-Before-Break!)
-    TB->>CORE: 7. Path Switch Request (Update GTP Tunnel TEID: Tower A -> Tower B)
+    P->>TB: 6. Sync to Tower B (~20-40ms gap, 0ms in 5G DAPS Make-Before-Break)
+    TB->>CORE: 7. Path Switch Request (Update GTP Tunnel TEID from Tower A to Tower B)
     CORE-->>TB: 8. Route all packets via Tower B (Zero TCP drops!)
 ```
 
@@ -416,6 +416,110 @@ sequenceDiagram
 Here your **public IP DOES change** (`Home Fiber NAT IP -> 5G Carrier UPF IP`), which **breaks standard TCP** (`(Src IP, Src Port, Dst IP, Dst Port)` changes!). Apps survive this using:
 - **Wi-Fi Calling (`VoWiFi`):** Builds an encrypted **IPsec tunnel** over home Wi-Fi directly into the carrier's `ePDG` $\to$ `PGW/UPF` core, allowing seamless **VoLTE $\leftrightarrow$ VoWiFi** handover!
 - **Modern Protocols (`QUIC / HTTP3` & `MPTCP`):** **`QUIC`** (built on UDP) stamps packets with an IP-independent **`Connection ID`** (**Connection Migration** survives Wi-Fi $\to$ 5G IP changes with 0 handshake!); **`MPTCP`** (used by Apple Siri/iOS) opens parallel Wi-Fi + Cellular TCP subflows simultaneously; **Zoom/WhatsApp/Meet (`WebRTC`)** detect the drop and execute rapid **ICE Restart** over UDP!
+
+---
+
+## 2.10 Data Link Error Control: Parity, CRC & Hamming Code (With Numericals)
+
+When raw bits (`0` and `1`) travel over copper Ethernet wires, noisy Wi-Fi airwaves, or sit inside server RAM exposed to electrical noise and cosmic radiation, a **`0` can accidentally flip to `1`** (a bit error). Hardware needs a way to notice — and sometimes even heal — flipped bits automatically.
+
+### 1. From Scratch: What Is a Parity Bit (Even vs. Odd)?
+**Parity** is the simplest error check in computing: append **1 extra check bit (`P`)** to a chunk of data so the **total count of `1`s** becomes either always EVEN or always ODD.
+
+Suppose you want to send the 7-bit ASCII byte **`1011001`** (which currently contains **`4` ones** — already even):
+- **Even Parity:** Add `P` so total `1`s is **even** $\implies$ `P = 0` $\implies$ send **`10110010`** (`4` ones total).
+- **Odd Parity:** Add `P` so total `1`s is **odd** $\implies$ `P = 1` $\implies$ send **`10110011`** (`5` ones total).
+
+**Why Single Parity Alone Fails:**
+1. **Can detect, CANNOT fix:** If one bit flips (`10110010 -> 10010010`), the receiver counts `3` ones (`odd != even`) and knows *an error occurred* — **but has zero clue WHICH of the 8 bits flipped!** So it can only throw the frame away.
+2. **Blind to even-count flips:** If **two** bits flip (`10110010 -> 10000010`), the `1`-count stays `2` (still even!), so single parity is **completely fooled**!
+
+### 2. What Is CRC (Cyclic Redundancy Check)?
+Instead of a single parity bit, Ethernet NICs (`FCS`) and Wi-Fi treat the entire 1,500-byte frame as one giant binary number, divide it using XOR modulo-2 arithmetic by a fixed **Generator Polynomial**, and append the remainder (**CRC**). If the receiver's division produces remainder $\neq 0$, a single-bit or **multi-bit burst error** occurred — the NIC drops the frame and lets Layer 4 TCP retransmit. *(Strong burst detection, still **cannot self-correct**!)*
+
+### 3. What Is a Hamming Code (And Hamming Distance)?
+Invented by Richard Hamming (1950), a **Hamming Code** stops asking *"Did an error happen anywhere?"* and asks **"Which overlapping circles failed?"**:
+- Instead of 1 parity bit watching the whole message, place **multiple overlapping parity bits (`P1, P2, P4...`)** where **every data bit sits inside a unique subset of parity circles**.
+- If **bit #3** flips, ONLY circles **`P1`** and **`P2`** fail (`C4=0, C2=1, C1=1` $\implies 011_2 = \mathbf{3}$), instantly pointing a binary finger straight at position **3**, letting the receiver flip bit #3 back cleanly with **zero retransmission**!
+
+> [!info] **Hamming Distance (`d_min`) — Exam Formula**
+> The **Hamming Distance** between two binary strings is the number of bit positions where they differ (`e.g., 10110 vs 10011` differ at 2 bits $\implies$ distance = `2`).
+> - To **detect up to $d$ errors**, minimum distance must be **$d_{\min} \ge d + 1$** (`d_min = 2` detects 1-bit errors: Simple Parity).
+> - To **correct up to $t$ errors**, minimum distance must be **$d_{\min} \ge 2t + 1$** (**`d_min = 3`** corrects 1-bit errors: Basic Hamming!).
+
+### 4. What Is Extended Hamming (`SECDED`)? — Fixing the 2-Bit Flaw
+Look at the dangerous blind spot of basic **Hamming(7,4)** (`d_min = 3`):
+- If **2 bits flip**, Hamming's 3-bit syndrome is STILL non-zero! Worse, it falsely blames a *3rd innocent bit* and **corrupts the data even further by flipping a good bit!**
+- **Solution — Extended Hamming (`Hamming(8,4)` / `SECDED` = Single-Error Correction, Double-Error Detection):**
+  Simply tack **ONE extra overall parity bit (`P0`)** onto the whole Hamming codeword (`d_min` rises from `3` to **`4`**!). Now look at the 4 possible outcomes at the receiver:
+
+| Overall Parity Check (`P0` over all bits) | Syndrome (`C4 C2 C1`) | Exact Diagnosis | Hardware Action |
+|---|---|---|---|
+| **Even (`Valid`)** | **`000` (`= 0`)** | **0 Errors** | Accept data immediately |
+| **Odd (`Error!`)** | **Non-zero (`> 0`)** | **1-Bit Error** at exact `Syndrome` index | **Flip that 1 bit & recover cleanly (`SEC`!)** |
+| **Even (`Valid`)** | **Non-zero (`> 0`)** | **2-Bit Error!** (two flips kept total `1`s even!) | **DO NOT flip any bit! Flag uncorrectable Double Error (`DED`)!** |
+| **Odd (`Error!`)** | **`000` (`= 0`)** | Only **`P0` itself flipped** | Data is intact; flip `P0` back |
+
+### Summary Comparison: Parity vs. CRC vs. Hamming vs. Extended Hamming
+
+| Error Method | Detects 1-Bit Error? | Corrects 1-Bit Error Without Retransmission? | Detects Burst / 2-Bit Errors? | Real-World Use & Tradeoff |
+|---|---|---|---|---|
+| **Simple 1-Bit Parity** | Yes (odd counts only) | **No** (doesn't know *which* bit flipped!) | Misses any **even** count (2, 4...) | Tiny UART serial links |
+| **CRC (Cyclic Redundancy Check)** | Yes | **No** (drops frame & forces TCP/MAC retransmit) | **Yes** (polynomial division) | **Ethernet L2 NIC `FCS`**, Wi-Fi, ZIP files |
+| **Hamming Code (`SEC`, Distance = 3)** | Yes | **YES!** Pinpoints & flips exact bad bit | Miscorrects 2-bit errors! | Deep-Space links, foundational coding theory |
+| **Extended Hamming (`SECDED`, Dist = 4)** | Yes | **Corrects 1-bit + Detects 2-bit!** | Detects all 2-bit flips cleanly | Production **ECC Server RAM** (`64 data + 8 ECC bits`) |
+
+### Step 1 — Exact Formula for Number of Parity Bits ($r$)
+Given **$m$ data bits**, choose the smallest integer **$r$** such that:
+$$2^r \ge m + r + 1$$
+- **Why `+ 1`?** An $r$-bit syndrome at the receiver has $2^r$ possible patterns (`0..2^r - 1`). Pattern `0` means **"no error"**, leaving $2^r - 1$ distinct error addresses to cover all $m + r$ positions!
+- **Quick Memorization Table:**
+  - $m = 4 \implies \mathbf{r = 3}$ (`Hamming(7,4)`, $2^3 = 8 \ge 4+3+1$)
+  - $m = 7 \implies \mathbf{r = 4}$ (`Hamming(11,7)`, $2^4 = 16 \ge 7+4+1$)
+  - $m = 8 \implies \mathbf{r = 4}$ (`Hamming(12,8)`, $2^4 = 16 \ge 8+4+1$)
+  - $m = 11 \implies \mathbf{r = 4}$ (`Hamming(15,11)`)
+
+### Step 2 — Bit Positioning & Which Positions Each Parity Bit Checks
+Parity bits sit strictly at **powers of 2** (`1, 2, 4, 8, ...`), reading **1-indexed right-to-left (`Pos 7 6 5 4 3 2 1`)**:
+
+| Bit Position (Right $\to$ Left) | `7` (`111`) | `6` (`110`) | `5` (`101`) | **`4` (`100`)** | `3` (`011`) | **`2` (`010`)** | **`1` (`001`)** |
+|---|---|---|---|---|---|---|---|
+| **Role in `Hamming(7,4)`** | `D4` | `D3` | `D2` | **`P4`** | `D1` | **`P2`** | **`P1`** |
+
+**Rule:** Parity bit $P_{2^k}$ covers **all positions whose binary number has bit $k$ turned ON**:
+- **`P1` (`pos 1`, bit 0 = 1):** Checks **`1, 3, 5, 7, 9, 11...`** *(check 1, skip 1)*
+- **`P2` (`pos 2`, bit 1 = 1):** Checks **`2, 3, 6, 7, 10, 11...`** *(check 2, skip 2)*
+- **`P4` (`pos 4`, bit 2 = 1):** Checks **`4, 5, 6, 7, 12, 13...`** *(check 4, skip 4)*
+- **`P8` (`pos 8`, bit 3 = 1):** Checks **`8–15, 24–31...`**
+
+> [!example] Solved Hamming Numerical 2.3 — Encoding 4-Bit Data (`1011`) with Even Parity
+> **Problem:** Generate the 7-bit Even-Parity Hamming code for data **`1011`** (`D4=1, D3=0, D2=1, D1=1`).
+> **Solution:**
+> Place data bits into non-power-of-2 positions `[7, 6, 5, 3]`: `1  0  1  [P4]  1  [P2]  [P1]`.
+> 1. **`P1` (checks pos `1, 3, 5, 7`):** Data at `(3, 5, 7)` = `1, 1, 1` (`3` ones — currently ODD!). To make **EVEN**, set **`P1 = 1`** (`4` ones).
+> 2. **`P2` (checks pos `2, 3, 6, 7`):** Data at `(3, 6, 7)` = `1, 0, 1` (`2` ones — already EVEN!). Set **`P2 = 0`**.
+> 3. **`P4` (checks pos `4, 5, 6, 7`):** Data at `(5, 6, 7)` = `1, 0, 1` (`2` ones — already EVEN!). Set **`P4 = 0`**.
+> **Transmitted 7-Bit Hamming Word (`Pos 7..1`):** **`1 0 1 0 1 0 1`**. *(If Odd Parity is asked instead, simply flip every parity bit so each checked group has an ODD number of 1s!)*
+
+> [!example] Solved Hamming Numerical 2.4 — Detecting & Correcting a Received Bit Error
+> **Problem:** Receiver gets 7-bit Even-Parity word **`1 0 1 0 0 0 1`** (`Pos 7..1`). Detect and correct any single-bit error!
+> **Solution:** Re-verify each parity group (`1` = error/odd, `0` = valid/even):
+> - **`C1` (pos `1, 3, 5, 7` = `1, 0, 1, 1`):** `3` ones (ODD!) $\implies \mathbf{C1 = 1}$
+> - **`C2` (pos `2, 3, 6, 7` = `0, 0, 0, 1`):** `1` one (ODD!) $\implies \mathbf{C2 = 1}$
+> - **`C4` (pos `4, 5, 6, 7` = `0, 1, 0, 1`):** `2` ones (EVEN!) $\implies \mathbf{C4 = 0}$
+> - **Error Syndrome (`C4 C2 C1`):** **`011`₂ = `3`**!
+> - **Correction:** Bit at **Position 3** flipped (`0 -> 1`)! Restoring pos 3 gives `1 0 1 0 1 0 1` $\implies$ original data = **`1011`**!
+
+> [!example] Solved Extended Hamming (`SECDED`) Numerical 2.5 — Catching a 2-Bit Error
+> **Problem:** Take our valid 7-bit Hamming word `1 0 1 0 1 0 1` (`4` ones) and add overall even parity **`P0 = 0`** at Position 0 to form the 8-bit `SECDED` word **`1 0 1 0 1 0 1 [0]`**. Now suppose **TWO** bits flip in transit (`Pos 3` and `Pos 5`), delivering **`1 0 0 0 0 0 1 [0]`**. Show how `SECDED` prevents silent data corruption!
+> **Solution:**
+> 1. **Check Overall Parity across all 8 bits (`1,0,0,0,0,0,1,0`):** Total `1`s = `2` (**EVEN $\implies P_0$ check passes!**).
+> 2. **Check Hamming Syndrome across `Pos 7..1` (`1 0 0 0 0 0 1`):**
+>    - `C1 (1,3,5,7)` = `1,0,0,1` (`2` ones $\implies \mathbf{0}$)
+>    - `C2 (2,3,6,7)` = `0,0,0,1` (`1` one $\implies \mathbf{1}$)
+>    - `C4 (4,5,6,7)` = `0,0,0,1` (`1` one $\implies \mathbf{1}$)
+>    - Syndrome = `110`₂ = **`6 != 0`**!
+> 3. **Diagnosis:** Without `P0`, basic Hamming would blindly flip Position 6 (corrupting a 3rd bit!). Because **Overall Parity is EVEN while Syndrome $\ne 0$**, `SECDED` proves **2 bits flipped** and raises an **uncorrectable Double-Error Detection (`DED`) alert** safely!
 
 ---
 
@@ -589,6 +693,109 @@ Let's master EVERY variation step-by-step on **12 real OA numericals**!
 > [!example] Solved Numerical 3.12 — Hidden Subnet Mask Trick (`172.16.0.255/16`)
 > **Problem:** Can a host be assigned IP **`172.16.0.255`** with subnet mask **`255.255.0.0` (`/16`)**?
 > **Solution:** **YES!** Under `/16`, the subnet spans `172.16.0.0` to `172.16.255.255`. Ending in `.255` does NOT make an address a broadcast IP unless ALL host bits are `1` (`172.16.255.255`)!
+
+---
+
+## 3.5 Exact Formulas: How to Calculate the Required Subnet Mask From Scratch
+
+Whenever a question asks **"What subnet mask / CIDR do I need for $H$ hosts or $S$ subnets?"**, use these **two exact inverse logarithm formulas**:
+
+### Formula 1 — Given Required Usable Hosts ($H$)
+1. Find the **smallest integer host bits $h$** satisfying:
+   $$2^h - 2 \ge H \qquad \Longleftrightarrow \qquad h = \left\lceil \log_2(H + 2) \right\rceil$$
+2. **CIDR Prefix Length:** $\mathbf{N = 32 - h}$
+3. **Dotted Decimal Mask Formula:**
+   - **If $h \le 8$** (`H <= 254` — Octet 4 splits): Block size $B = 2^h$, Mask = `255.255.255.(256 - 2^h)`
+   - **If $9 \le h \le 16$** (`255 <= H <= 65,534` — Octet 3 splits): Octet 3 host bits $k = h - 8$, Block size in Octet 3 $= 2^k$, Mask = `255.255.(256 - 2^{h-8}).0`
+
+### Formula 2 — Given Required Equal Subnets ($S$) from Base `/N_base`
+1. Find the **smallest borrowed bits $b$** satisfying:
+   $$2^b \ge S \qquad \Longleftrightarrow \qquad b = \left\lceil \log_2(S) \right\rceil$$
+2. **New CIDR Prefix:** $\mathbf{N_{\text{new}} = N_{\text{base}} + b}$
+3. **Usable Hosts per Subnet:** $2^{32 - N_{\text{new}}} - 2$ *(verify $> 0$!)*
+
+### 1-Second Powers-of-2 Cheat Lookup (Zero Calculator Needed!)
+
+| Bits ($h$ or $b$) | $2^h$ (Total IPs / Subnets) | $2^h - 2$ (Usable Hosts) | Prefix if $h$ Host Bits (`32 - h`) | Mask |
+|---|---|---|---|---|
+| `2` | `4` | **`2`** | `/30` | `255.255.255.252` |
+| `3` | `8` | **`6`** | `/29` | `255.255.255.248` |
+| `4` | `16` | **`14`** | `/28` | `255.255.255.240` |
+| `5` | `32` | **`30`** | `/27` | `255.255.255.224` |
+| `6` | `64` | **`62`** | `/26` | `255.255.255.192` |
+| `7` | `128` | **`126`** | `/25` | `255.255.255.128` |
+| `8` | `256` | **`254`** | `/24` | `255.255.255.0` |
+| `9` | `512` | **`510`** | `/23` | `255.255.254.0` |
+| `10` | `1,024` | **`1,022`** | `/22` | `255.255.252.0` |
+| `11` | `2,048` | **`2,046`** | `/21` | `255.255.248.0` |
+| `12` | `4,096` | **`4,094`** | `/20` | `255.255.240.0` |
+
+> [!warning] Subnet Boundary Alignment Rule (Why You CANNOT Start Any Block at Any IP!)
+> A CIDR block of total size $B = 2^h$ **MUST** begin at an address evenly divisible by $B$!
+> - **Invalid Example:** You **cannot** assign `192.168.1.64/25`! Why? A `/25` has size $128$, and `64` is NOT a multiple of `128` (routers treat `192.168.1.64/25` identically to `192.168.1.0/25`, overlapping `0..127`!).
+> - That is **strictly why** multi-tier VLSM allocation **MUST go from LARGEST block to SMALLEST block** — multiples of large powers of 2 stay automatically aligned for smaller blocks!
+
+---
+
+## 3.6 Advanced Subnetting, Range Assignment & ISP Splitting Numericals
+
+> [!example] Solved Numerical 3.13 — Finding Required Mask From Host & Subnet Equations
+> - **Part A:** You need **1,000 usable hosts** on one campus Wi-Fi VLAN. Find the required CIDR & dotted mask.
+>   - Use Formula 1: $2^h - 2 \ge 1000 \implies 2^{10} - 2 = 1022 \ge 1000 \implies h = \mathbf{10}$.
+>   - Prefix $= 32 - 10 = \mathbf{/22}$. Octet 3 host bits $= 10 - 8 = 2 \implies 256 - 2^2 = \mathbf{252}$ $\implies$ Mask = **`255.255.252.0`**.
+> - **Part B:** Given **`192.168.0.0/22`**, split into **at least 10 equal subnets**. Find the new mask, block size, and hosts per subnet.
+>   - Formula 2: $2^b \ge 10 \implies b = \mathbf{4}$ borrowed bits ($2^4 = 16$ subnets).
+>   - New prefix $= /22 + 4 = \mathbf{/26}$ (`255.255.255.192`), Block Size $= 64$ in Octet 4, Usable Hosts $= 2^6 - 2 = \mathbf{62}$ per subnet.
+
+> [!example] Solved Numerical 3.14 — Full Multi-Tier Campus VLSM & Leftover Pool (`172.16.0.0/22`)
+> **Problem:** Allocate **`172.16.0.0/22`** (`172.16.0.0 – 172.16.3.255`, `1,024` IPs) across: **Engineering (`300` hosts), Sales (`120` hosts), HR (`50` hosts), DevOps (`10` hosts), and 3 P2P WAN Links (`2` hosts each)**. List exact Network IDs, Usable Ranges, Broadcasts, and exact leftover IPs!
+> **Solution (Strict Largest $\to$ Smallest Order):**
+>
+> | Department | Host Need | $h$ & Prefix | Allocated Block (CIDR) | Usable Host Range | Broadcast IP |
+> |---|---|---|---|---|---|
+> | **Engineering** | `300` | $h=9$ (`/23`, `510` hosts) | **`172.16.0.0/23`** | `172.16.0.1 – 172.16.1.254` | `172.16.1.255` |
+> | **Sales** | `120` | $h=7$ (`/25`, `126` hosts) | **`172.16.2.0/25`** | `172.16.2.1 – 172.16.2.126` | `172.16.2.127` |
+> | **HR** | `50` | $h=6$ (`/26`, `62` hosts) | **`172.16.2.128/26`** | `172.16.2.129 – 172.16.2.190` | `172.16.2.191` |
+> | **DevOps** | `10` | $h=4$ (`/28`, `14` hosts) | **`172.16.2.192/28`** | `172.16.2.193 – 172.16.2.206` | `172.16.2.207` |
+> | **WAN Link 1–3** | `2` each | $h=2$ (`/30`, `2` each) | `.208/30`, `.212/30`, `.216/30` | `.209–.210`, `.213–.214`, `.217–.218` | `.211, .215, .219` |
+>
+> - **Next Free Address:** **`172.16.2.220`**.
+> - **Leftover Unused Pool:** `172.16.2.220 – 172.16.3.255` = `36 + 256` = **`292` total IPs** (`172.16.2.220/30` + `172.16.2.224/27` + `172.16.3.0/24`).
+
+> [!example] Solved Numerical 3.15 — Classic 3-Group ISP Address Allocation (`200.20.16.0/20`)
+> **Problem:** An ISP owns block **`200.20.16.0/20`** ($h=12 \implies 4,096$ total IPs from `.16.0` to `.31.255`). It assigns addresses to 3 customer tiers:
+> - **Group 1:** `8` large companies needing **`250` addresses each**
+> - **Group 2:** `16` mid-sized firms needing **`60` addresses each**
+> - **Group 3:** `32` small offices needing **`14` addresses each**
+> Assign exact sub-ranges and find how many IPs remain!
+> **Solution:**
+> 1. **Group 1 (`250` hosts $\implies h=8 \implies /24$, `256` IPs each):** $8 \times 256 = 2,048$ IPs (`8` `/24` subnets).
+>    - Range: **`200.20.16.0/24` through `200.20.23.0/24`** (`200.20.16.0 – 200.20.23.255`).
+> 2. **Group 2 (`60` hosts $\implies h=6 \implies /26$, `64` IPs each):** $16 \times 64 = 1,024$ IPs (`4` `/24`s = `24..27`).
+>    - Range: **`200.20.24.0/26` through `200.20.27.192/26`** (`200.20.24.0 – 200.20.27.255`).
+> 3. **Group 3 (`14` hosts $\implies h=4 \implies /28$, `16` IPs each):** $32 \times 16 = 512$ IPs (`2` `/24`s = `28..29`).
+>    - Range: **`200.20.28.0/28` through `200.20.29.240/28`** (`200.20.28.0 – 200.20.29.255`).
+> 4. **Remaining Unallocated:** $4,096 - (2,048 + 1,024 + 512) = \mathbf{512\text{ IPs}}$ = **`200.20.30.0/23`** (`200.20.30.0 – 200.20.31.255`)!
+
+> [!example] Solved Numerical 3.16 — Detecting Overlapping Subnets (Production Outage Check!)
+> **Problem:** Admin A sets a subnet `192.168.1.100/25`, and Admin B creates `192.168.1.120/26` on the same VPC. Do they overlap?
+> **Solution:** Find each block's full range:
+> - `192.168.1.100/25` $\implies$ Block size `128` (`0..127`) $\implies$ `192.168.1.0/25` (`0–127`).
+> - `192.168.1.120/26` $\implies$ Block size `64` (`0..63, 64..127`) $\implies$ `192.168.1.64/26` (`64–127`).
+> - **YES — CRITICAL OVERLAP!** The entire `.64/26` subnet sits completely inside `.0/25`! Routers will reject/misroute packets.
+
+> [!example] Solved Numerical 3.17 — Finding the $K$-th Usable Host IP Across `/23` Octet Boundary
+> **Problem:** Inside **`172.16.20.0/23`** (`172.16.20.0 – 172.16.21.255`, `510` usable hosts), what are the **150th** and **300th** usable host IPs?
+> **Solution:** Careful! Notice **`172.16.20.255` IS a valid usable host** in `/23` (NOT a broadcast, since the broadcast is `.21.255`!) and **`172.16.21.0` IS ALSO usable**!
+> - **1st usable:** `172.16.20.1` $\implies$ **150th usable:** **`172.16.20.150`**.
+> - First block (`20.1` through `20.255`) holds **`255`** usable hosts!
+> - For the **300th** usable host: $300 - 255 = \mathbf{45}$ IPs into the `.21` octet, **starting count from `.21.0` as #256!**
+>   - `#256` = `.21.0`, `#257` = `.21.1`, ..., `#(256 + 44)` = **`#300` = `172.16.21.44`**!
+>   - *(Fast formula: `Network_Int + K` = `(20 * 256 + 0) + 300 = 5120 + 300 = 5420`. Divide by `256`: `5420 // 256 = 21` remainder `44` $\implies$ **`172.16.21.44`**!! Never off-by-one!)*
+
+> [!example] Solved Numerical 3.18 — Can a Subnet Start at `192.168.1.64/25`? (Alignment Proof)
+> **Problem:** An engineer tries splitting `192.168.1.0/24` into `192.168.1.0/26` (`.0–.63`), followed immediately by `192.168.1.64/25` (`128` IPs). Is this valid?
+> **Solution:** **NO!** Bitwise-ANDing `64` (`01000000`) with `/25` mask `128` (`10000000`) equals **`0`** — so `192.168.1.64/25` collapses back to `192.168.1.0/25` and overwrites `.0/26`! A `/25` MUST start at `.0` or `.128`. If you need a `/26` + `/25`, allocate the `/25` **FIRST** (`.0–.127`), then put `/26` at `.128–.191`!
 
 ---
 
@@ -1313,14 +1520,15 @@ $$\mathbf{FROM \to JOIN \to WHERE \to GROUP\ BY \to HAVING \to SELECT \to DISTIN
 
 ---
 
-# Chapter 10 - Comprehensive Timed Practice Bank (100 Questions)
+# Chapter 10 - Comprehensive Timed Practice Bank (115 Questions)
 
 [[#Master Navigation Dashboard (Subject-Wise & Topic-Wise)|⬆ Back to Dashboard]] • [[#Chapter 11 - Complete Answer Key & Step-by-Step Worked Solutions|Jump to Answer Key]]
 
 > [!tip] Recommended Simulation Split
-> - **Set A (Q1–Q15 — Subnetting/IP Numericals):** Solve without a calculator in **20 minutes** using the Magic Number trick.
+> - **Set A (Q1–Q15 — Core Subnetting Numericals):** Solve without a calculator in **20 minutes** using the Magic Number trick.
 > - **Set B (Q16–Q25 — OS Numericals):** Solve in **15 minutes**.
-> - **Set C (Q26–Q100 — 75 GAIT/iMocha Speed MCQs):** Set a **28-minute timer** (`~22 sec/Q`) to drill real JTP GAIT 2.0 pacing!
+> - **Set C (Q26–Q100 — 75 GAIT/iMocha Speed MCQs):** Set a **28-minute timer** (`~22 sec/Q`).
+> - **Set D (Q101–Q115 — Advanced Mask Formula, Range Assignment & Hamming Code):** Solve in **20 minutes**.
 
 ---
 
@@ -1942,11 +2150,105 @@ Where does the router forward a packet destined for **`192.168.10.135`**?
 
 ---
 
+## Set D: Advanced Mask Formulas, Range Splitting & Hamming Code Numericals (Q101–Q115)
+
+**Q101.** A university engineering network needs at least **1,500 usable IPv4 addresses** inside one single subnet. Using the required mask formula ($2^h - 2 \ge H$), what CIDR prefix and dotted subnet mask must be configured?
+- A) `/22`, `255.255.252.0` (`1,022` usable)
+- B) `/20`, `255.255.240.0` (`4,094` usable)
+- C) `/21`, `255.255.248.0` (`2,046` usable)
+- D) `/23`, `255.255.254.0` (`510` usable)
+
+**Q102.** You own CIDR block **`192.168.0.0/21`** and must split it into **6 equal subnets** (`FLSM`). What new CIDR prefix and usable hosts per subnet result?
+- A) `/23` with `510` hosts per subnet
+- B) `/24` with `254` hosts per subnet
+- C) `/25` with `126` hosts per subnet
+- D) `/26` with `62` hosts per subnet
+
+**Q103.** An ISP owns **`200.50.0.0/21`** (`2,048` IPs spanning `.0.0` to `.7.255`). It sequentially assigns: **2 blocks of `/23`**, then **2 blocks of `/24`**, then **4 blocks of `/26`**. Which exact **single contiguous CIDR block remains unallocated**?
+- A) `200.50.6.0/24`
+- B) `200.50.7.0/24`
+- C) `200.50.6.128/25`
+- D) `200.50.4.0/22`
+
+**Q104.** After assigning `192.168.10.0/26` (`.0–.63`), why is trying to assign **`192.168.10.64/25`** immediately next **INVALID**?
+- A) A `/25` block has size `128`, so its Network ID must be divisible by `128` (`.0` or `.128`); starting at `.64` misaligns and collapses back into `.0/25`, overlapping `.0/26`
+- B) `.64` is a reserved Class D multicast address
+- C) `/25` masks cannot be used inside `192.168.x.x`
+- D) You can only create `/25` subnets inside Class A networks
+
+**Q105.** Inside **`10.10.0.0/22`** (`10.10.0.0 – 10.10.3.255`), what is the exact **260th usable host IP address**?
+- A) `10.10.0.260`
+- B) `10.10.1.3`
+- C) `10.10.1.4`
+- D) `10.10.1.5`
+
+**Q106.** Block **`192.168.40.0/24`** is divided equally using **`/27`**. Indexing subnets from 0 (`Subnet #0 = .0/27`, `#1 = .32/27`, ...), what is the **Network ID and Usable Host Range of Subnet #3** (the 4th subnet)?
+- A) `192.168.40.64/27` (`.65 – .94`)
+- B) `192.168.40.96/27` (`.97 – .126`)
+- C) `192.168.40.128/27` (`.129 – .158`)
+- D) `192.168.40.96/27` (`.97 – .127`)
+
+**Q107.** Engineer 1 configures **`10.20.4.0/23`** for Campus Wing A, while Engineer 2 configures **`10.20.5.128/25`** for Campus Wing B. Will a routing conflict / subnet overlap occur?
+- A) Yes — `10.20.4.0/23` spans `10.20.4.0 – 10.20.5.255`, completely swallowing `10.20.5.128/25`
+- B) No — `/23` stops at `10.20.4.255`
+- C) No — `/25` belongs strictly to `.6.x`
+- D) Only if BGP replaces OSPF
+
+**Q108.** Using **VLSM** on **`192.168.99.0/24`**, allocate subnets in proper largest-to-smallest order for **Dept A (`55` hosts)**, **Dept B (`20` hosts)**, and **Dept C (`10` hosts)**. What is the **Broadcast Address of Dept B**?
+- A) `192.168.99.63`
+- B) `192.168.99.94`
+- C) `192.168.99.95`
+- D) `192.168.99.127`
+
+**Q109.** What is the **smallest CIDR prefix** (`most efficient mask`) capable of hosting **4,000 usable hosts** inside a single broadcast domain?
+- A) `/21` (`255.255.248.0`)
+- B) `/20` (`255.255.240.0`)
+- C) `/19` (`255.255.224.0`)
+- D) `/22` (`255.255.252.0`)
+
+**Q110.** How many **`/28` subnets** can be carved cleanly out of a single **`/22`** CIDR block?
+- A) `16`
+- B) `32`
+- C) `64`
+- D) `128`
+
+**Q111.** Using the Hamming redundancy formula ($2^r \ge m + r + 1$), what is the **minimum number of parity bits ($r$)** needed to protect **`m = 7` data bits** against single-bit errors?
+- A) `3`
+- B) `4`
+- C) `5`
+- D) `7`
+
+**Q112.** Encode the 4-bit data **`1101`** (`D4 D3 D2 D1`) into a 7-bit **Even-Parity Hamming(7,4)** codeword using standard right-to-left bit positions `7 6 5 4 3 2 1` (`D4 D3 D2 P4 D1 P2 P1`). What is the encoded 7-bit string?
+- A) `1101010`
+- B) `1100110`
+- C) `1100101`
+- D) `1010101`
+
+**Q113.** A receiver receives the 7-bit **Even-Parity** Hamming(7,4) codeword **`1110101`** (`Pos 7..1`). Which bit position was flipped in transit, and what is the **corrected 4-bit data**?
+- A) Position `3`, data `1001`
+- B) Position `5`, data `1011`
+- C) Position `6`, data `1011`
+- D) No error detected
+
+**Q114.** How does **Extended Hamming (`SECDED`, Distance 4)** improve upon basic **Hamming(7,4) (Distance 3)** inside ECC server memory?
+- A) Adds 1 overall parity bit so it can both **correct 1-bit errors** AND reliably **detect 2-bit errors** without corrupting data via false correction
+- B) Eliminates the need for any parity bits
+- C) Corrects arbitrary 8-bit burst errors
+- D) Works only at Layer 7 HTTP
+
+**Q115.** In a 15-bit Hamming codeword (`positions 1..15`), which bit positions are checked by parity bit **`P4`** (`located at position 4 = 0100` in binary)?
+- A) `1, 3, 5, 7, 9, 11, 13, 15`
+- B) `4, 5, 6, 7, 12, 13, 14, 15`
+- C) `2, 3, 6, 7, 10, 11, 14, 15`
+- D) `8, 9, 10, 11, 12, 13, 14, 15`
+
+---
+
 # Chapter 11 - Complete Answer Key & Step-by-Step Worked Solutions
 
-[[#Master Navigation Dashboard (Subject-Wise & Topic-Wise)|⬆ Back to Dashboard]] • [[#Chapter 10 - Comprehensive Timed Practice Bank (100 Questions)|⬆ Back to Practice Questions]]
+[[#Master Navigation Dashboard (Subject-Wise & Topic-Wise)|⬆ Back to Dashboard]] • [[#Chapter 10 - Comprehensive Timed Practice Bank (115 Questions)|⬆ Back to Practice Questions]]
 
-## 11.1 Quick Answer Grid (Q1–Q100)
+## 11.1 Quick Answer Grid (Q1–Q115)
 
 | Q# | Ans | Q# | Ans | Q# | Ans | Q# | Ans | Q# | Ans |
 |---|---|---|---|---|---|---|---|---|---|
@@ -1970,6 +2272,9 @@ Where does the router forward a packet destined for **`192.168.10.135`**?
 | **Q86** | **C** | **Q87** | **B** | **Q88** | **A** | **Q89** | **D** | **Q90** | **B** |
 | **Q91** | **B** | **Q92** | **C** | **Q93** | **A** | **Q94** | **B** | **Q95** | **C** |
 | **Q96** | **A** | **Q97** | **C** | **Q98** | **B** | **Q99** | **C** | **Q100** | **A** |
+| **Q101** | **C** | **Q102** | **B** | **Q103** | **B** | **Q104** | **A** | **Q105** | **C** |
+| **Q106** | **B** | **Q107** | **A** | **Q108** | **C** | **Q109** | **B** | **Q110** | **C** |
+| **Q111** | **B** | **Q112** | **B** | **Q113** | **C** | **Q114** | **A** | **Q115** | **B** |
 
 ---
 
@@ -2110,3 +2415,37 @@ Where does the router forward a packet destined for **`192.168.10.135`**?
 - **Q98 → B (`RDS/Aurora` / `Azure SQL`):** Managed Relational SQL databases enforce strict ACID constraints, foreign keys, and multi-table JOINs.
 - **Q99 → C (`SaaS`):** Microsoft 365 & Salesforce deliver complete browser-ready software where the vendor owns servers, OS, and code.
 - **Q100 → A (`NLB` / `Azure Load Balancer`):** Layer-4 forwarding handles millions of TCP/UDP packets/sec with minimal latency while preserving source IPs.
+
+---
+
+## 11.5 Set D: Advanced Subnetting, Range Allocation & Hamming Solutions (Q101–Q115)
+
+- **Q101 → C (`/21`, `255.255.248.0`):** Formula $2^h - 2 \ge 1500 \implies 2^{11} - 2 = 2046 \ge 1500 \implies h = 11$ ($2^{10}-2 = 1022$ is too small!). Prefix $= 32 - 11 = \mathbf{/21}$. Octet 3 host bits $= 11 - 8 = 3 \implies 256 - 2^3 = 248 \implies$ `255.255.248.0`.
+- **Q102 → B (`/24`, `254` hosts):** Need $2^b \ge 6 \implies b = 3$ borrowed bits ($2^3 = 8$ subnets). New prefix $= /21 + 3 = \mathbf{/24}$, giving $2^8 - 2 = \mathbf{254}$ usable hosts each.
+- **Q103 → B (`200.50.7.0/24`):**
+  - `2 × /23` (`512` each) = `1,024` IPs $\implies$ `200.50.0.0/23` + `200.50.2.0/23` (consumes `.0`–`.3`)
+  - `2 × /24` (`256` each) = `512` IPs $\implies$ `200.50.4.0/24` + `200.50.5.0/24` (consumes `.4`–`.5`)
+  - `4 × /26` (`64` each) = `256` IPs $\implies$ `200.50.6.0/26`, `.64/26`, `.128/26`, `.192/26` (consumes all of `.6`!)
+  - Remaining free block $= 2048 - 1792 = 256$ IPs = **`200.50.7.0/24`**.
+- **Q104 → A:** A CIDR block of size $B = 2^h$ MUST start at an address divisible by $B$. A `/25` has size `128`, so valid starts are `.0` or `.128` — starting at `.64` collapses back into `.0/25` (`0–127`), overlapping `.0/26`! Always allocate largest $\to$ smallest.
+- **Q105 → C (`10.10.1.4`):** `10.10.0.1` through `10.10.0.255` = `255` usable hosts (note `.0.255` is usable inside `/22`!). `#256` = `10.10.1.0`, `#257` = `10.10.1.1`, ..., `#260` = **`10.10.1.4`**! *(Fast check: `0 + 260 = 260`; `260 // 256 = 1` rem `4` $\implies .1.4$!)*
+- **Q106 → B (`192.168.40.96/27`):** `/27` has Block Size `32`. Subnets: `#0 = .0`, `#1 = .32`, `#2 = .64`, **`#3 = .96`**. Broadcast `.127`, usable **`.97 – .126`**.
+- **Q107 → A (Yes, Overlap!):** `10.20.4.0/23` (Octet 3 Block Size `2`) spans `10.20.4.0 – 10.20.5.255`. Thus `10.20.5.128/25` (`10.20.5.128 – .5.255`) lies completely inside `10.20.4.0/23`!
+- **Q108 → C (`192.168.99.95`):**
+  - Dept A (`55` hosts $\to$ `/26`, `64` IPs): `.0 – .63` (Net `.0`, Bcast `.63`)
+  - Dept B (`20` hosts $\to$ `/27`, `32` IPs): `.64 – .95` (Net `.64`, Usable `.65–.94`, Broadcast **`.95`**!)
+- **Q109 → B (`/20`, `255.255.240.0`):** $2^{11} - 2 = 2,046 < 4,000$; $2^{12} - 2 = 4,094 \ge 4,000 \implies h = 12 \implies 32 - 12 = \mathbf{/20}$.
+- **Q110 → C (`64`):** Subnet count $= 2^{\text{new\_prefix} - \text{old\_prefix}} = 2^{28 - 22} = 2^6 = \mathbf{64}$.
+- **Q111 → B (`4` parity bits):** Check $2^r \ge m + r + 1$: for $r = 3$: $8 \ge 7 + 3 + 1 = 11$ (False!). For $r = 4$: $16 \ge 7 + 4 + 1 = 12$ (**True!**).
+- **Q112 → B (`1100110`):** Place `1, 1, 0, _, 1, _, _` at `[7, 6, 5, P4, 3, P2, P1]`:
+  - `P1 (1,3,5,7)`: data `(1,0,1)` = `2` ones (even) $\implies P1 = \mathbf{0}$
+  - `P2 (2,3,6,7)`: data `(1,1,1)` = `3` ones (odd) $\implies P2 = \mathbf{1}$
+  - `P4 (4,5,6,7)`: data `(0,1,1)` = `2` ones (even) $\implies P4 = \mathbf{0}$
+  - Read `Pos 7..1`: **`1100110`**.
+- **Q113 → C (Pos `6`, data `1011`):** Check `1110101` (`Pos 7..1`):
+  - `C1 (1,3,5,7)` = `1, 1, 1, 1` (4 = even $\to \mathbf{0}$)
+  - `C2 (2,3,6,7)` = `0, 1, 1, 1` (3 = odd $\to \mathbf{1}$)
+  - `C4 (4,5,6,7)` = `0, 1, 1, 1` (3 = odd $\to \mathbf{1}$)
+  - Syndrome `C4 C2 C1` = `110`₂ = **Position 6** flipped (`1 -> 0`)! Corrected word `1010101` $\implies$ `[7,6,5,3]` = **`1011`**.
+- **Q114 → A (`SECDED`):** Adding 1 overall parity bit gives Minimum Hamming Distance `4`, enabling **Single-Error Correction + Double-Error Detection** (a 2-bit flip produces overall parity = valid (`0`) yet non-zero syndrome $\ne 0$, alerting hardware instead of silently miscorrecting!).
+- **Q115 → B (`4, 5, 6, 7, 12, 13, 14, 15`):** `P4` sits at bit `2` (`0100₂`), so it checks every index from `1..15` whose binary representation has the `4`'s bit turned ON ("check 4, skip 4").
