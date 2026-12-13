@@ -62,9 +62,23 @@
               "icon": "lucide-file",
               "title": "JTP_Systems_Engineer_OA_Master_Guide"
             }
+          },
+          {
+            "id": "9df22addd7f0f639",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Computer Graphics/CG_Multimedia_EndSem_Master_Guide.md",
+                "mode": "preview",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "CG_Multimedia_EndSem_Master_Guide"
+            }
           }
         ],
-        "currentTab": 3
+        "currentTab": 4
       }
     ],
     "direction": "vertical"
@@ -255,9 +269,20 @@
       "bases:Create new base": false
     }
   },
-  "active": "7dfd9ed512bae4b9",
+  "active": "9df22addd7f0f639",
   "lastOpenFiles": [
     "JTP/JTP_Systems_Engineer_OA_Master_Guide.md",
+    "Computer Graphics/assets/jpeg_zigzag_and_shading.png",
+    "Computer Graphics/assets/huffman_and_arithmetic_visual.png",
+    "Computer Graphics/assets/raid_levels_visual.png",
+    "Computer Graphics/assets/cohen_sutherland_and_viewport.png",
+    "Computer Graphics/assets/transformations_2d_composite.png",
+    "Computer Graphics/assets/bresenham_circle_octants.png",
+    "Computer Graphics/assets/dda_vs_bresenham_line.png",
+    "Computer Graphics/assets/crt_shadow_mask.png",
+    "Computer Graphics/CG_Multimedia_EndSem_Master_Guide.md",
+    "Computer Graphics/assets",
+    "Computer Graphics",
     "Aptitude/PnC_Probability_DI_EndTerm_Master_Guide.md",
     "JTP",
     "DSA/DSA_Java_Mastery_Guide.md",
@@ -266,14 +291,6 @@
     "DSA/assets",
     "AIML/AI_ML_Systems_Master_Guide.md",
     "AIML/assets/learning_and_validation_curves.png",
-    "AIML/assets/calibration_reliability_diagram.png",
-    "AIML/assets/kmeans_elbow_and_dbscan_moons.png",
-    "AIML/assets/tree_ccp_alpha_pruning.png",
-    "AIML/assets/gini_vs_entropy_curves.png",
-    "AIML/assets/tree_axis_aligned_vs_linear.png",
-    "AIML/assets/svm_kernel_trick_2d_to_3d.png",
-    "AIML/assets/svm_margin_support_vectors.png",
-    "AIML/assets/knn_k_bias_variance.png",
     "AIML/assets",
     "Support Vector Machines (SVM).md",
     "System Design/LLD_Mastery_Guide.md",
@@ -295,13 +312,9 @@
     "Web Dev/Back End/Redux-Mastery-Guide.md",
     "Web Dev/Back End/React-FAANG-Mastery-Guide final.md",
     "Web Dev/Back End/React Mastery - Chapter 1 - Core Engine and Fundamentals.md",
-    "DevOps and Deployment/devops-exam-notes.md",
-    "Chapter 3 - Linked Lists, Stacks & Queues.md",
     "DSA",
     "System Design",
     "Stock Market",
-    "OOP's",
-    "JAVA",
-    "AIML"
+    "OOP's"
   ]
 }
